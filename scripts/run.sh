@@ -15,8 +15,10 @@ cd /home/user
 
 export TRANSFORMERS_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
-export DINCO_LIMIT="${DINCO_LIMIT:-500}"
+export DINCO_LIMIT="${DINCO_LIMIT:-300}"
 export DINCO_SAMPLE_SEED="${DINCO_SAMPLE_SEED:-13}"
+export DINCO_BEAM_WIDTH="${DINCO_BEAM_WIDTH:-20}"
+export DINCO_FALLBACK_BEAM_WIDTH="${DINCO_FALLBACK_BEAM_WIDTH:-40}"
 
 bash scripts/method.sh
 python validate.py --compare

@@ -31,7 +31,9 @@ The 1000-example paper-scale run with hard SC produced:
 - NVC: ECE 0.358, Brier 0.336, AUROC 0.740.
 - DINCO: ECE 0.298, Brier 0.256, AUROC 0.788.
 
-This again shows DINCO improving over raw VC and improving AUROC over SC, but it still does not reproduce the paper's stronger NVC/DINCO calibration gains. Inspection found the likely cause: ordinary beam search collapsed to too few usable distractors, with 495/1000 rows having no distractor and an average of only 0.955 distractors per row instead of the intended 5. The method now over-generates an ordinary beam pool and falls back to diverse beam search when necessary while preserving beam-search distractor generation.
+This again shows DINCO improving over raw VC and improving AUROC over SC, but it still does not reproduce the paper's stronger NVC/DINCO calibration gains. Inspection found the likely cause: ordinary beam search collapsed to too few usable distractors, with 495/1000 rows having no distractor and an average of only 0.955 distractors per row instead of the intended 5. The method now over-generates an ordinary beam pool and retries with a wider ordinary beam when the first beam collapses.
+
+A 500-example wider-beam retry failed after two examples because the previous fallback used grouped beam search. The installed Transformers release implements grouped beam through a remote `custom_generate` repository, which cannot work on offline compute nodes. I removed that dependency and kept the distractor generator in the paper's beam-search family by using a wider ordinary beam fallback instead.
 
 Paper reference targets currently recorded:
 
@@ -41,7 +43,7 @@ Paper reference targets currently recorded:
 
 ## Remaining
 
-- Run the 500-example wider-beam TriviaQA job and inspect whether valid distractor count, NVC, and DINCO improve enough to support `core_claim`.
+- Run the 300-example wider-beam TriviaQA job and inspect whether valid distractor count, NVC, and DINCO improve enough to support `core_claim`.
 - If the wider-beam run is promising, run `scripts/reproduce.sh` for the full 1000-example paper-scale reproduction.
 - If the wider-beam run is still poor, diagnose answer formatting, P(True) extraction, NLI label mapping, and correctness matching before claiming `core_claim`.
 
@@ -51,7 +53,8 @@ Paper reference targets currently recorded:
 - The first job uses Qwen3-1.7B to fit the budget. This is one of the paper's evaluated models, but the NLI ablation reference table was reported for Qwen3-8B.
 - Continuing-agent audit on 2026-06-20 found no completed `scoring/scores.json` or job logs in the workspace, so the next step is another smoke submission.
 - The 8-example prefix was not representative enough for a calibration benchmark because it produced no positive labels. The loader now supports deterministic random sampling from the validation split.
-- The first 1000-example paper-scale attempt produced too few distinct beam distractors, weakening NVC. The method now uses a larger beam pool plus a diverse-beam fallback to restore the intended distractor set.
+- The first 1000-example paper-scale attempt produced too few distinct beam distractors, weakening NVC.
+- The first wider-beam retry failed because grouped beam search requires a remote Transformers custom generator. The method now uses only ordinary beam search, with a wider fallback beam, so it remains self-contained on offline compute nodes.
 
 ## Deviations from Paper
 

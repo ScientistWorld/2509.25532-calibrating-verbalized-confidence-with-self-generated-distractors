@@ -28,6 +28,11 @@
 ### [2026-06-20 11:14] - method_runs
 - A 1000-example paper-scale run completed successfully and produced valid comparison scores.
 - DINCO improved over raw verbalized confidence and improved AUROC over SC, but SC remained better on ECE/Brier and the NLI ablation was mixed, so `core_claim` is not yet claimed.
-- Diagnosed the main reproduction issue as ordinary beam search collapsing to too few usable distractors; updated the method to over-generate beams and use diverse beam search as a fallback.
+- Diagnosed the main reproduction issue as ordinary beam search collapsing to too few usable distractors; updated the method to over-generate beams.
+
+### [2026-06-20 11:32] - method_runs
+- The 500-example wider-beam retry failed after two examples because grouped beam search now depends on a remote Transformers custom generator, which is unavailable on offline compute nodes.
+- Removed the grouped-beam fallback and replaced it with a wider ordinary beam fallback, preserving the paper's beam-search distractor generation while keeping the environment self-contained.
+- Prepared a 300-example retry to measure whether the improved beam pool fixes distractor coverage and improves NVC/DINCO.
 
 ## Stop Justification
