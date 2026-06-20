@@ -17,4 +17,9 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+if [ ! -e checkpoints/dinco/triviaqa_outputs.jsonl ]; then
+  echo "Run scripts/method.sh first; baselines are scored from the same artifact."
+  exit 1
+fi
+
+bash scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl

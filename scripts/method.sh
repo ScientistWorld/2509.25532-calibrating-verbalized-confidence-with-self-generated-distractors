@@ -10,5 +10,13 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+LIMIT="${DINCO_LIMIT:-100}"
+mkdir -p checkpoints/dinco
+python method/dinco_shortform.py \
+  --limit "$LIMIT" \
+  --distractors 5 \
+  --sc-samples 5 \
+  --output checkpoints/dinco/triviaqa_outputs.jsonl \
+  --resume
+
+bash scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl

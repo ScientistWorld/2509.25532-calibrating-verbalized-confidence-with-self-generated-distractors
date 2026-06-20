@@ -1,14 +1,15 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+- **Paper ID:** 2509.25532
+- **Title:** Calibrating Verbalized Confidence with Self-Generated Distractors
+- **Domain:** Language model calibration / question answering
+- **TL;DR:** DINCO calibrates a language model's stated confidence by normalizing it against confidence assigned to self-generated alternative answers.
 
 ## Short Summary
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+The paper studies confidence estimation for generated answers, focusing on cases where a language model can verbalize whether its own answer is correct but tends to be overconfident. DINCO generates distractor answers for the same question, scores their verbalized confidence, filters them with semantic entailment and contradiction checks, and normalizes the main answer's confidence by the resulting competing confidence mass. It then averages this normalized confidence with a self-consistency estimate. The reported experiments show improved calibration error, Brier score, and AUROC on several QA and math settings.
 
 ## Key Results
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+- On TriviaQA with Qwen3-1.7B, the paper reports substantially lower ECE for DINCO than raw verbalized confidence.
+- The NLI-weighted normalized confidence improves over the no-NLI ablation, supporting the role of semantic duplicate and contradiction filtering.

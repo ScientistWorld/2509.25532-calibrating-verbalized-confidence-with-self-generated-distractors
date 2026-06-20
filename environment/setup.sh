@@ -16,4 +16,15 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch \
+  transformers \
+  accelerate \
+  datasets \
+  pyarrow \
+  safetensors \
+  sentencepiece \
+  protobuf \
+  scikit-learn \
+  scipy \
+  tqdm

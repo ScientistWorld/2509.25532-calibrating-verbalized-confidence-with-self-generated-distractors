@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+INPUT="${1:-checkpoints/dinco/triviaqa_outputs.jsonl}"
+python eval/evaluate_outputs.py --input "$INPUT" --output scoring/scores.json

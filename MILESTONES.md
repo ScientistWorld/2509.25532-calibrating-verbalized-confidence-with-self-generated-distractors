@@ -2,20 +2,11 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-20 09:45] - none
+- Read the paper and identified DINCO's short-form QA pipeline, metrics, and reported TriviaQA reference numbers.
+- Implemented the DINCO algorithm, local data loader, reusable evaluator, environment setup, and run scripts.
+- Prepared the first GPU test job; no compute result has completed yet, so no milestone above `none` is claimed.
 
 ## Stop Justification
-- Completed at milestone `none`.

@@ -1,50 +1,19 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: triviaqa_qwen3_1_7b_shortform
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Tests whether a confidence estimator can improve per-answer calibration for short-form open-domain QA while preserving ranking of correct answers above incorrect answers.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+- **Primary metric**: `ece` (lower is better)
+- **Additional benefit metrics**: `brier` (lower is better), `auc` (higher is better)
+- **Constraint metric**: `delta001` (higher is better), included to penalize overconfident saturation by rewarding distinct confidence values across examples
+- **How to run**: `scripts/method.sh` writes `checkpoints/dinco/triviaqa_outputs.jsonl`; `scripts/evaluate.sh` computes metrics and writes `scoring/scores.json`.
 
-Three kinds of targets:
+## Ablation: triviaqa_qwen3_1_7b_nli_ablation
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+Tests whether the improvement depends on semantic weighting of alternative answers instead of simply adding unfiltered alternative-answer confidence mass.
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
-
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
-
-Example for a steganography paper:
-
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+- **Primary metric**: `ece` (lower is better)
+- **Additional benefit metrics**: `brier` (lower is better), `auc` (higher is better)
+- **Constraint metric**: `delta001` (higher is better), tracked as a neutral diagnostic in this component comparison
+- **How to run**: `scripts/evaluate.sh` reads both the weighted and no-weighting confidence fields from the same output artifact and writes them under this experiment.

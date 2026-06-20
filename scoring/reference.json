@@ -1,0 +1,44 @@
+{
+  "experiments": {
+    "triviaqa_qwen3_1_7b_shortform": {
+      "description": "TriviaQA rc.nocontext validation short-form QA calibration with Qwen3-1.7B, corresponding to the paper's Table 1 open-model setting.",
+      "weight": 0.7,
+      "primary_metric": "ece",
+      "metrics": {
+        "ece": {"higher_is_better": false, "coefficient": -1.0},
+        "brier": {"higher_is_better": false, "coefficient": -0.7},
+        "auc": {"higher_is_better": true, "coefficient": 0.5},
+        "delta0": {"higher_is_better": true, "coefficient": 0.0},
+        "delta001": {"higher_is_better": true, "coefficient": 0.2},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.0},
+        "n": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "vc": {"type": "baseline", "ece": 0.387, "brier": 0.383, "auc": 0.720, "delta0": 0.670, "delta001": 0.605},
+        "sc": {"type": "baseline", "ece": 0.233, "brier": 0.229, "auc": 0.780, "delta0": 0.734, "delta001": 0.734},
+        "nvc": {"type": "proposed", "ece": 0.084, "brier": 0.164, "auc": 0.806},
+        "dinco": {"type": "proposed", "ece": 0.177, "brier": 0.179, "auc": 0.835, "delta0": 0.998, "delta001": 0.984}
+      }
+    },
+    "triviaqa_qwen3_1_7b_nli_ablation": {
+      "description": "NLI weighting ablation on TriviaQA, corresponding to the paper's claim that redundancy weighting is important.",
+      "weight": 0.3,
+      "primary_metric": "ece",
+      "metrics": {
+        "ece": {"higher_is_better": false, "coefficient": -1.0},
+        "brier": {"higher_is_better": false, "coefficient": -0.7},
+        "auc": {"higher_is_better": true, "coefficient": 0.5},
+        "delta0": {"higher_is_better": true, "coefficient": 0.0},
+        "delta001": {"higher_is_better": true, "coefficient": 0.0},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.0},
+        "n": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "nvc": {"type": "proposed", "ece": 0.171, "brier": 0.190, "auc": 0.853},
+        "nvc_no_nli": {"type": "baseline", "ece": 0.358, "brier": 0.335, "auc": 0.778},
+        "dinco": {"type": "proposed", "ece": 0.097, "brier": 0.155, "auc": 0.879},
+        "dinco_no_nli": {"type": "baseline", "ece": 0.130, "brier": 0.185, "auc": 0.810}
+      }
+    }
+  }
+}
