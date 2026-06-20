@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import random
 import string
 from pathlib import Path
 from typing import Any
@@ -13,12 +14,18 @@ from datasets import load_dataset
 TRIVIAQA_LOCAL = Path("/home/user/data/downloads/trivia_qa")
 
 
-def load_triviaqa_validation(limit: int | None = None) -> list[dict[str, Any]]:
+def load_triviaqa_validation(limit: int | None = None, sample_seed: int | None = None) -> list[dict[str, Any]]:
     """Load the rc.nocontext validation split from a local HF snapshot."""
     data_files = {"validation": str(TRIVIAQA_LOCAL / "rc.nocontext/validation-00000-of-00001.parquet")}
     ds = load_dataset("parquet", data_files=data_files, split="validation")
+    if limit is not None and sample_seed is not None:
+        rng = random.Random(sample_seed)
+        indices = rng.sample(range(len(ds)), k=min(limit, len(ds)))
+    else:
+        indices = range(len(ds))
     rows: list[dict[str, Any]] = []
-    for i, row in enumerate(ds):
+    for i in indices:
+        row = ds[int(i)]
         answer = row["answer"]
         aliases = list(answer.get("aliases") or [])
         normalized_aliases = list(answer.get("normalized_aliases") or [])

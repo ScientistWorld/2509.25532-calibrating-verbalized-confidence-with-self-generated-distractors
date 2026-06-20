@@ -9,7 +9,7 @@
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
 - [x] Workspace validated via `python validate.py --reference-only`
-- [ ] `scoring/scores.json` — reproduced numbers
+- [x] `scoring/scores.json` — smoke-run reproduced numbers
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -38,7 +38,7 @@
 - [x] Qwen3-1.7B local model path prepared
 
 ## Milestones
-- [ ] `method_runs` — executes end-to-end without errors
+- [x] `method_runs` — executes end-to-end without errors
 - [ ] `core_claim` — minimum experiment supports central claim
 - [ ] `core_claim_plus` — additional settings
 - [ ] `secondary_claims`

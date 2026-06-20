@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -13,5 +13,11 @@
 - Audited the continuing workspace and confirmed the implementation follows DINCO's actual computational steps rather than a surrogate.
 - Found no completed scores or logs from the previous submission in this workspace.
 - Reduced the smoke-test prefix to 8 TriviaQA examples to validate offline container/model execution within the test-node limit.
+
+### [2026-06-20 10:42] - method_runs
+- GPU smoke job completed successfully with Qwen3-1.7B and the NLI model loaded offline.
+- The DINCO pipeline wrote method outputs and `scoring/scores.json`, and `validate.py --compare` passed.
+- The 8-example prefix had 0 correct answers, so it is only evidence that the method runs; it is not a core-claim result.
+- Updated the data loader to use a deterministic random TriviaQA validation sample, matching the paper's sampled evaluation more closely than a prefix.
 
 ## Stop Justification
