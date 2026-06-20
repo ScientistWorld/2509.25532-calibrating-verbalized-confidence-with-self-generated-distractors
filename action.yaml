@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: method_runs
-notes: "Core-claim attempt: run DINCO on a clean deterministic random sample of 200 TriviaQA validation examples with Qwen3-1.7B, then evaluate calibration and NLI ablation metrics."
+notes: "Paper-scale core-claim attempt: run DINCO on 1000 randomly sampled TriviaQA validation examples with hard NLI self-consistency matching, then evaluate calibration and ablation metrics."
