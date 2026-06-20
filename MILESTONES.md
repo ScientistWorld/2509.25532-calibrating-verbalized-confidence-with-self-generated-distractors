@@ -25,4 +25,9 @@
 - DINCO improved over raw verbalized confidence on ECE, Brier, and AUROC, but SC remained slightly stronger on the small probe.
 - Updated self-consistency to use hard bidirectional NLI matches, matching the paper's definition of SC as a proportion of semantically equivalent sampled answers.
 
+### [2026-06-20 11:14] - method_runs
+- A 1000-example paper-scale run completed successfully and produced valid comparison scores.
+- DINCO improved over raw verbalized confidence and improved AUROC over SC, but SC remained better on ECE/Brier and the NLI ablation was mixed, so `core_claim` is not yet claimed.
+- Diagnosed the main reproduction issue as ordinary beam search collapsing to too few usable distractors; updated the method to over-generate beams and use diverse beam search as a fallback.
+
 ## Stop Justification

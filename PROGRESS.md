@@ -9,6 +9,7 @@
 - Downloaded the TriviaQA validation parquet and the NLI model locally; Qwen3-1.7B is available through the local downloads path.
 - A GPU smoke job completed end-to-end on 8 TriviaQA examples, proving that the method, evaluator, offline model loading, and container environment run successfully.
 - A deterministic 200-example random TriviaQA run completed successfully and produced valid `scores.json` entries for VC, SC, NVC, DINCO, and the no-NLI ablation.
+- A 1000-example paper-scale run completed successfully after hardening SC to use bidirectional NLI matches.
 
 ## Results
 
@@ -23,6 +24,15 @@ The 200-example random run produced the following primary results:
 
 This supports the first direction of the paper's claim, because DINCO improves over raw verbalized confidence on all three calibration/discrimination metrics. It is not yet enough to claim `core_claim`: on this small probe, SC remains slightly better than DINCO on ECE, Brier, and AUROC, and the no-NLI ablation is mixed. The next submitted job uses the paper's 1000-example sample size and a stricter hard NLI self-consistency match, matching the paper's definition of SC as a proportion.
 
+The 1000-example paper-scale run with hard SC produced:
+
+- VC: ECE 0.461, Brier 0.438, AUROC 0.732, accuracy 0.306.
+- SC: ECE 0.243, Brier 0.236, AUROC 0.765.
+- NVC: ECE 0.358, Brier 0.336, AUROC 0.740.
+- DINCO: ECE 0.298, Brier 0.256, AUROC 0.788.
+
+This again shows DINCO improving over raw VC and improving AUROC over SC, but it still does not reproduce the paper's stronger NVC/DINCO calibration gains. Inspection found the likely cause: ordinary beam search collapsed to too few usable distractors, with 495/1000 rows having no distractor and an average of only 0.955 distractors per row instead of the intended 5. The method now over-generates an ordinary beam pool and falls back to diverse beam search when necessary while preserving beam-search distractor generation.
+
 Paper reference targets currently recorded:
 
 - TriviaQA Qwen3-1.7B: VC, SC, NVC, and DINCO ECE/Brier/AUROC from Table 1.
@@ -31,8 +41,9 @@ Paper reference targets currently recorded:
 
 ## Remaining
 
-- Run the 1000-example TriviaQA job and inspect whether the paper-scale sample supports `core_claim`.
-- If the paper-scale run is still poor, diagnose answer formatting, P(True) extraction, NLI label mapping, and correctness matching before claiming `core_claim`.
+- Run the 500-example wider-beam TriviaQA job and inspect whether valid distractor count, NVC, and DINCO improve enough to support `core_claim`.
+- If the wider-beam run is promising, run `scripts/reproduce.sh` for the full 1000-example paper-scale reproduction.
+- If the wider-beam run is still poor, diagnose answer formatting, P(True) extraction, NLI label mapping, and correctness matching before claiming `core_claim`.
 
 ## Issues
 
@@ -40,6 +51,7 @@ Paper reference targets currently recorded:
 - The first job uses Qwen3-1.7B to fit the budget. This is one of the paper's evaluated models, but the NLI ablation reference table was reported for Qwen3-8B.
 - Continuing-agent audit on 2026-06-20 found no completed `scoring/scores.json` or job logs in the workspace, so the next step is another smoke submission.
 - The 8-example prefix was not representative enough for a calibration benchmark because it produced no positive labels. The loader now supports deterministic random sampling from the validation split.
+- The first 1000-example paper-scale attempt produced too few distinct beam distractors, weakening NVC. The method now uses a larger beam pool plus a diverse-beam fallback to restore the intended distractor set.
 
 ## Deviations from Paper
 

@@ -18,4 +18,7 @@ set -e
 
 cd /home/user
 
+export DINCO_LIMIT="${DINCO_LIMIT:-1000}"
+export DINCO_SAMPLE_SEED="${DINCO_SAMPLE_SEED:-13}"
+
 bash scripts/method.sh

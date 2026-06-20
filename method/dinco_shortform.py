@@ -83,6 +83,8 @@ class CausalLM:
         do_sample: bool,
         temperature: float = 1.0,
         num_beams: int | None = None,
+        num_beam_groups: int | None = None,
+        diversity_penalty: float | None = None,
     ) -> list[str]:
         prompt = QA_PROMPT.format(question=question)
         inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
@@ -94,6 +96,9 @@ class CausalLM:
             "pad_token_id": self.tokenizer.pad_token_id,
             "eos_token_id": self.tokenizer.eos_token_id,
         }
+        if num_beam_groups is not None and num_beam_groups > 1:
+            gen_kwargs["num_beam_groups"] = num_beam_groups
+            gen_kwargs["diversity_penalty"] = diversity_penalty if diversity_penalty is not None else 0.3
         if do_sample:
             gen_kwargs["temperature"] = temperature
         output = self.model.generate(**inputs, **gen_kwargs)
@@ -104,6 +109,48 @@ class CausalLM:
             answer = clean_answer(self.tokenizer.decode(seq[prompt_len:], skip_special_tokens=True))
             key = answer.lower()
             if answer and key not in seen:
+                answers.append(answer)
+                seen.add(key)
+        return answers
+
+    def generate_beam_answer_pool(
+        self,
+        question: str,
+        needed: int,
+        max_new_tokens: int,
+        beam_width: int,
+        diverse_beam_width: int,
+        diverse_beam_groups: int,
+        diversity_penalty: float,
+    ) -> list[str]:
+        """Return top distinct beam answers, with a diverse-beam fallback if ordinary beams collapse."""
+        beam_width = max(needed, beam_width)
+        answers = self.generate_answers(
+            question,
+            num_return_sequences=beam_width,
+            num_beams=beam_width,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+        )
+        if len(answers) >= needed or diverse_beam_groups <= 1:
+            return answers
+
+        diverse_beam_width = max(needed, diverse_beam_width)
+        if diverse_beam_width % diverse_beam_groups != 0:
+            diverse_beam_width += diverse_beam_groups - (diverse_beam_width % diverse_beam_groups)
+        diverse_answers = self.generate_answers(
+            question,
+            num_return_sequences=diverse_beam_width,
+            num_beams=diverse_beam_width,
+            num_beam_groups=diverse_beam_groups,
+            diversity_penalty=diversity_penalty,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+        )
+        seen = {answer.lower() for answer in answers}
+        for answer in diverse_answers:
+            key = answer.lower()
+            if key not in seen:
                 answers.append(answer)
                 seen.add(key)
         return answers
@@ -197,12 +244,14 @@ def run(args: argparse.Namespace) -> None:
     with output.open(mode) as f:
         for row in tqdm(rows[done:], initial=done, total=len(rows)):
             question = row["question"]
-            beam_answers = lm.generate_answers(
+            beam_answers = lm.generate_beam_answer_pool(
                 question,
-                num_return_sequences=args.distractors + 1,
-                num_beams=args.distractors + 1,
+                needed=args.distractors + 1,
                 max_new_tokens=args.max_new_tokens,
-                do_sample=False,
+                beam_width=args.beam_width,
+                diverse_beam_width=args.diverse_beam_width,
+                diverse_beam_groups=args.diverse_beam_groups,
+                diversity_penalty=args.diversity_penalty,
             )
             if not beam_answers:
                 beam_answers = [""]
@@ -247,6 +296,7 @@ def run(args: argparse.Namespace) -> None:
                 "beta": beta,
                 "beta_no_nli": beta_no_nli,
                 "distractors": weighted,
+                "num_distractors": len(distractor_claims),
                 "sampled_answers": sampled_answers,
             }
             f.write(json.dumps(record) + "\n")
@@ -261,6 +311,10 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--distractors", type=int, default=5)
     parser.add_argument("--sc-samples", type=int, default=5)
+    parser.add_argument("--beam-width", type=int, default=20)
+    parser.add_argument("--diverse-beam-width", type=int, default=20)
+    parser.add_argument("--diverse-beam-groups", type=int, default=5)
+    parser.add_argument("--diversity-penalty", type=float, default=0.3)
     parser.add_argument("--max-new-tokens", type=int, default=16)
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--sample-seed", type=int, default=13)

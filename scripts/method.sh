@@ -18,6 +18,10 @@ ARGS=(
   --sample-seed "$SAMPLE_SEED" \
   --distractors 5 \
   --sc-samples 5 \
+  --beam-width "${DINCO_BEAM_WIDTH:-20}" \
+  --diverse-beam-width "${DINCO_DIVERSE_BEAM_WIDTH:-20}" \
+  --diverse-beam-groups "${DINCO_DIVERSE_BEAM_GROUPS:-5}" \
+  --diversity-penalty "${DINCO_DIVERSITY_PENALTY:-0.3}" \
   --output checkpoints/dinco/triviaqa_outputs.jsonl
 )
 if [ "${DINCO_RESUME:-0}" = "1" ]; then
