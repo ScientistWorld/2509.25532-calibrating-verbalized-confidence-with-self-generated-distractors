@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Paper-scale core-claim attempt: run DINCO on 1000 randomly sampled TriviaQA validation examples with hard NLI self-consistency matching, then evaluate calibration and ablation metrics."
+notes: "Validate the distractor fix: run DINCO on 500 sampled TriviaQA examples with a wider ordinary beam pool and diverse-beam fallback, then evaluate calibration, ablation metrics, and distractor coverage."
