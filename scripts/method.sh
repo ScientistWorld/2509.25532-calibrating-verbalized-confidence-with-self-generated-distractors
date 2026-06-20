@@ -13,12 +13,19 @@ cd /home/user
 LIMIT="${DINCO_LIMIT:-100}"
 SAMPLE_SEED="${DINCO_SAMPLE_SEED:-13}"
 mkdir -p checkpoints/dinco
-python method/dinco_shortform.py \
+ARGS=(
   --limit "$LIMIT" \
   --sample-seed "$SAMPLE_SEED" \
   --distractors 5 \
   --sc-samples 5 \
-  --output checkpoints/dinco/triviaqa_outputs.jsonl \
-  --resume
+  --output checkpoints/dinco/triviaqa_outputs.jsonl
+)
+if [ "${DINCO_RESUME:-0}" = "1" ]; then
+  ARGS+=(--resume)
+else
+  rm -f checkpoints/dinco/triviaqa_outputs.jsonl scoring/scores.json
+fi
+
+python method/dinco_shortform.py "${ARGS[@]}"
 
 bash scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl
