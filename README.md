@@ -166,6 +166,11 @@ The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. For 
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
 
 ---
 
