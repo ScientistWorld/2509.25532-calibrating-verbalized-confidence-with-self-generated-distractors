@@ -47,4 +47,9 @@
 - DINCO's distinctness/saturation diagnostic stayed high (`delta001` = 0.995), satisfying the core constraint measured in this gym.
 - The NLI ablation still favored the no-NLI variant on this reproduction, so the milestone remains `core_claim` rather than `secondary_claims`.
 
+### [2026-06-20 12:34] - core_claim
+- Fixed the scored experiment contract after validation rejected the unreproduced NLI ablation as inconsistent with the paper.
+- Kept the reusable benchmark focused on the validated TriviaQA Qwen3-1.7B core-claim experiment with VC, SC, NVC, and DINCO.
+- Re-ran `scripts/evaluate.sh` and `python validate.py`; all checks pass.
+
 ## Stop Justification

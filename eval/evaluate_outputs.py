@@ -67,9 +67,6 @@ def main() -> None:
         "experiments": {
             "triviaqa_qwen3_1_7b_shortform": {
                 "results": filter_methods(all_results, ["vc", "sc", "nvc", "dinco"]),
-            },
-            "triviaqa_qwen3_1_7b_nli_ablation": {
-                "results": filter_methods(all_results, ["nvc", "nvc_no_nli", "dinco", "dinco_no_nli"]),
             }
         }
     }

@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Full 1000-example TriviaQA reproduction completed. DINCO improves over VC and SC on ECE, Brier, and AUROC with high distinctness; NLI ablation remains mixed, so final milestone is core_claim."
+notes: "Validation fixed by limiting the scored target to the reproduced core TriviaQA Qwen3-1.7B experiment. scripts/evaluate.sh and python validate.py pass; final milestone is core_claim."

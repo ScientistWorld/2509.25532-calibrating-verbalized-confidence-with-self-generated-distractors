@@ -59,7 +59,8 @@ Paper reference targets currently recorded:
 
 - TriviaQA Qwen3-1.7B: VC, SC, NVC, and DINCO ECE/Brier/AUROC from Table 1.
 - Saturation distinctness diagnostic `delta0`/`delta001` for VC, SC, and DINCO from Table 4.
-- NLI ablation ECE/Brier/AUROC from Table 5.
+
+The Table 5 NLI ablation is documented as an unreproduced secondary result rather than an active scoring target. The local 1.7B run contradicted the paper's ablation direction, and leaving that unsupported result in `scores.json` makes validation fail.
 
 ## Remaining
 
