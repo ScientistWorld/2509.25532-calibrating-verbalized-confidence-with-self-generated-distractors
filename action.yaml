@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Retry DINCO after removing the offline-incompatible grouped-beam fallback: run 300 sampled TriviaQA examples with ordinary beam search plus a 40-beam fallback, then evaluate calibration and distractor coverage."
+milestone: core_claim
+notes: "Run the full 1000-example TriviaQA reproduction with ordinary beam search plus a 40-beam fallback to confirm the 300-example core-claim result at the paper's evaluation scale."

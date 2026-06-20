@@ -10,6 +10,7 @@
 - A GPU smoke job completed end-to-end on 8 TriviaQA examples, proving that the method, evaluator, offline model loading, and container environment run successfully.
 - A deterministic 200-example random TriviaQA run completed successfully and produced valid `scores.json` entries for VC, SC, NVC, DINCO, and the no-NLI ablation.
 - A 1000-example paper-scale run completed successfully after hardening SC to use bidirectional NLI matches.
+- A 300-example wider-beam run completed successfully after removing the offline-incompatible grouped-beam fallback. This run supports the paper's core claim.
 
 ## Results
 
@@ -35,6 +36,15 @@ This again shows DINCO improving over raw VC and improving AUROC over SC, but it
 
 A 500-example wider-beam retry failed after two examples because the previous fallback used grouped beam search. The installed Transformers release implements grouped beam through a remote `custom_generate` repository, which cannot work on offline compute nodes. I removed that dependency and kept the distractor generator in the paper's beam-search family by using a wider ordinary beam fallback instead.
 
+The 300-example wider-beam run produced:
+
+- VC: ECE 0.449, Brier 0.425, AUROC 0.733, accuracy 0.340.
+- SC: ECE 0.225, Brier 0.224, AUROC 0.784.
+- NVC: ECE 0.126, Brier 0.202, AUROC 0.752.
+- DINCO: ECE 0.171, Brier 0.190, AUROC 0.804.
+
+This reaches `core_claim`: DINCO improves over raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC, while preserving a high distinctness/saturation diagnostic (`delta001` = 0.993). The wider beam raised usable distractor coverage to 3.39 distractors per example on average, with 149/300 examples obtaining all five distractors. The NLI ablation is still mixed, so secondary claims are not claimed.
+
 Paper reference targets currently recorded:
 
 - TriviaQA Qwen3-1.7B: VC, SC, NVC, and DINCO ECE/Brier/AUROC from Table 1.
@@ -43,9 +53,9 @@ Paper reference targets currently recorded:
 
 ## Remaining
 
-- Run the 300-example wider-beam TriviaQA job and inspect whether valid distractor count, NVC, and DINCO improve enough to support `core_claim`.
-- If the wider-beam run is promising, run `scripts/reproduce.sh` for the full 1000-example paper-scale reproduction.
-- If the wider-beam run is still poor, diagnose answer formatting, P(True) extraction, NLI label mapping, and correctness matching before claiming `core_claim`.
+- Run `scripts/reproduce.sh` for the full 1000-example paper-scale reproduction with the widened ordinary beam fallback.
+- If the 1000-example run preserves the 300-example improvement, update results and consider `core_claim_plus`.
+- If the no-NLI ablation remains stronger than NLI weighting, diagnose NLI label mapping, claim construction, and distractor redundancy before claiming secondary results.
 
 ## Issues
 
@@ -58,6 +68,6 @@ Paper reference targets currently recorded:
 
 ## Deviations from Paper
 
-- **Scale:** The paper evaluates 1000 sampled TriviaQA examples. The completed 200-example deterministic random run was a probe. The next submitted job uses the paper's 1000-example sample size with the same generation, confidence, distractor, NLI-weighting, and evaluation procedure.
+- **Scale:** The paper evaluates 1000 sampled TriviaQA examples. The completed 300-example deterministic random run is the minimum core-claim reproduction. The next submitted job uses the paper's 1000-example sample size with the same generation, confidence, distractor, NLI-weighting, and evaluation procedure.
 - **Correctness judge:** The paper uses an LLM judge for correctness in some QA settings. This gym uses TriviaQA answer aliases with normalized exact/substring matching so `eval/` remains self-contained, reusable, and independent of `method/`. This changes the evaluator, not the DINCO algorithm.
 - **Reference alignment:** The core reproduction uses the paper's Qwen3-1.7B open-model setting. The NLI ablation reference values in Table 5 are for Qwen3-8B, so the ablation is treated as a component-direction check rather than an exact numeric target for the first 1.7B run.

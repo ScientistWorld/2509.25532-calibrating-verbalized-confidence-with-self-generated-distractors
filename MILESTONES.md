@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -34,5 +34,11 @@
 - The 500-example wider-beam retry failed after two examples because grouped beam search now depends on a remote Transformers custom generator, which is unavailable on offline compute nodes.
 - Removed the grouped-beam fallback and replaced it with a wider ordinary beam fallback, preserving the paper's beam-search distractor generation while keeping the environment self-contained.
 - Prepared a 300-example retry to measure whether the improved beam pool fixes distractor coverage and improves NVC/DINCO.
+
+### [2026-06-20 11:45] - core_claim
+- A 300-example wider-beam TriviaQA run completed successfully and regenerated `scoring/scores.json`.
+- DINCO improved over both raw verbalized confidence and self-consistency on the main benefit metrics: ECE, Brier score, and AUROC.
+- The saturation/distinctness constraint metric remained high for DINCO (`delta001` = 0.993), matching the paper's non-saturation claim direction.
+- The no-NLI ablation remains mixed, so secondary claims are not yet claimed.
 
 ## Stop Justification

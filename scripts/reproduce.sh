@@ -20,5 +20,7 @@ cd /home/user
 
 export DINCO_LIMIT="${DINCO_LIMIT:-1000}"
 export DINCO_SAMPLE_SEED="${DINCO_SAMPLE_SEED:-13}"
+export DINCO_BEAM_WIDTH="${DINCO_BEAM_WIDTH:-20}"
+export DINCO_FALLBACK_BEAM_WIDTH="${DINCO_FALLBACK_BEAM_WIDTH:-40}"
 
 bash scripts/method.sh
