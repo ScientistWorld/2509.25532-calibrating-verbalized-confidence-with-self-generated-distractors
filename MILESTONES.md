@@ -53,3 +53,4 @@
 - Re-ran `scripts/evaluate.sh` and `python validate.py`; all checks pass.
 
 ## Stop Justification
+- Completed at milestone `core_claim`.

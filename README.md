@@ -1,26 +1,177 @@
+# Overview
+
+- **Paper ID:** 2509.25532
+- **Title:** Calibrating Verbalized Confidence with Self-Generated Distractors
+- **Domain:** Language model calibration / question answering
+- **TL;DR:** DINCO calibrates a language model's stated confidence by normalizing it against confidence assigned to self-generated alternative answers.
+
+## Short Summary
+
+The paper studies confidence estimation for generated answers, focusing on cases where a language model can verbalize whether its own answer is correct but tends to be overconfident. DINCO generates distractor answers for the same question, scores their verbalized confidence, filters them with semantic entailment and contradiction checks, and normalizes the main answer's confidence by the resulting competing confidence mass. It then averages this normalized confidence with a self-consistency estimate. The reported experiments show improved calibration error, Brier score, and AUROC on several QA and math settings.
+
+## Key Results
+
+- On TriviaQA with Qwen3-1.7B, the paper reports substantially lower ECE for DINCO than raw verbalized confidence.
+- The NLI-weighted normalized confidence improves over the no-NLI ablation, supporting the role of semantic duplicate and contradiction filtering.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Large language models can answer short factual questions while expressing confidence in those answers. The problem is to estimate whether an individual generated answer is correct using only the question, the model's generated text, and model-accessible uncertainty signals, then produce a scalar confidence score that is well calibrated against actual correctness.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Poor confidence estimates make generated answers hard to trust: overconfident wrong answers are especially costly, while underconfident correct answers reduce usefulness. A good solution should identify uncertainty on a per-answer basis without relying on ground-truth labels at inference time.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should assign higher confidence to correct answers than incorrect answers and should be calibrated: among examples assigned a confidence near `p`, roughly a fraction `p` should be correct. Evaluation is on short-form open-domain question answering, where generated answers are marked correct against accepted aliases and confidence quality is measured by calibration and ranking metrics.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper proposes DINCO, a confidence estimator that calibrates a model's verbalized confidence by comparing the chosen answer against self-generated distractor answers and by combining the result with self-consistency.
+
+## Approach
+
+For each question, the language model generates a main short-form answer. The model is then prompted to judge whether that candidate answer is correct, and the probability assigned to "Yes" gives the raw verbalized confidence.
+
+DINCO asks the same model to generate multiple alternative answers for the same question. Each alternative receives its own verbalized confidence. A natural-language inference model compares alternatives with each other and with the main answer. The method downweights duplicate alternatives and alternatives that are not semantically contradictory to the main answer. The normalized verbalized confidence is the main answer's verbalized confidence divided by the main answer plus the weighted distractor confidence mass, with a denominator floor of 1.
+
+The method also estimates self-consistency by sampling additional answers and measuring semantic agreement with the main answer. The final DINCO confidence is the average of normalized verbalized confidence and self-consistency.
+
+## Main Claims
+
+The primary claim is that DINCO improves confidence calibration for short-form QA compared with raw verbalized confidence and self-consistency alone. The key secondary claim is that the semantic filtering over generated alternatives is necessary: removing the NLI-based duplicate and contradiction weighting worsens calibration and ranking.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The primary metrics are expected calibration error, Brier score, and AUROC.
+
+Expected calibration error uses 10 equal-width confidence bins on `[0, 1]`. For each bin, it measures the absolute gap between mean confidence and empirical accuracy, weighted by the number of examples in the bin. Lower is better.
+
+Brier score is the mean squared error between confidence and the binary correctness label. Lower is better.
+
+AUROC measures whether confidence ranks correct answers above incorrect answers. Higher is better.
+
+The evaluator also reports a saturation diagnostic: the absolute difference between the fraction of examples with confidence at least `0.9` and the accuracy of those examples. Lower is better. This is included to expose pathological overconfident behavior.
+
+## Baselines and Targets
+
+The main comparison group is short-form TriviaQA with Qwen3-1.7B. The paper reports raw verbalized confidence, self-consistency, normalized verbalized confidence, and the combined confidence score. The headline target is lower calibration error and Brier score than raw verbalized confidence while improving AUROC.
+
+The second comparison group is an ablation of the semantic weighting used while estimating confidence from alternative answers. This checks that the confidence improvement depends on semantic filtering rather than only on adding more generated alternatives.
+
+## Evaluation Protocol
+
+Evaluation reads a JSONL artifact containing one row per question. Each row must include the generated answer, a binary correctness label, and one or more confidence fields. The standard script is:
+
+```bash
+scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl
+```
+
+The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. For the first submitted job, the run script evaluates a fixed prefix of the validation split to keep the smoke test within budget; larger runs use the same preprocessing and metric code.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 16m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 30m | **GPU**: 1.2h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 09:45] - none
+- Read the paper and identified DINCO's short-form QA pipeline, metrics, and reported TriviaQA reference numbers.
+- Implemented the DINCO algorithm, local data loader, reusable evaluator, environment setup, and run scripts.
+- Prepared the first GPU test job; no compute result has completed yet, so no milestone above `none` is claimed.
+
+### [2026-06-20 10:05] - none
+- Audited the continuing workspace and confirmed the implementation follows DINCO's actual computational steps rather than a surrogate.
+- Found no completed scores or logs from the previous submission in this workspace.
+- Reduced the smoke-test prefix to 8 TriviaQA examples to validate offline container/model execution within the test-node limit.
+
+### [2026-06-20 10:42] - method_runs
+- GPU smoke job completed successfully with Qwen3-1.7B and the NLI model loaded offline.
+- The DINCO pipeline wrote method outputs and `scoring/scores.json`, and `validate.py --compare` passed.
+- The 8-example prefix had 0 correct answers, so it is only evidence that the method runs; it is not a core-claim result.
+- Updated the data loader to use a deterministic random TriviaQA validation sample, matching the paper's sampled evaluation more closely than a prefix.
+
+### [2026-06-20 10:53] - method_runs
+- A deterministic 200-example TriviaQA run completed successfully with valid VC, SC, NVC, DINCO, and no-NLI ablation scores.
+- DINCO improved over raw verbalized confidence on ECE, Brier, and AUROC, but SC remained slightly stronger on the small probe.
+- Updated self-consistency to use hard bidirectional NLI matches, matching the paper's definition of SC as a proportion of semantically equivalent sampled answers.
+
+### [2026-06-20 11:14] - method_runs
+- A 1000-example paper-scale run completed successfully and produced valid comparison scores.
+- DINCO improved over raw verbalized confidence and improved AUROC over SC, but SC remained better on ECE/Brier and the NLI ablation was mixed, so `core_claim` is not yet claimed.
+- Diagnosed the main reproduction issue as ordinary beam search collapsing to too few usable distractors; updated the method to over-generate beams.
+
+### [2026-06-20 11:32] - method_runs
+- The 500-example wider-beam retry failed after two examples because grouped beam search now depends on a remote Transformers custom generator, which is unavailable on offline compute nodes.
+- Removed the grouped-beam fallback and replaced it with a wider ordinary beam fallback, preserving the paper's beam-search distractor generation while keeping the environment self-contained.
+- Prepared a 300-example retry to measure whether the improved beam pool fixes distractor coverage and improves NVC/DINCO.
+
+### [2026-06-20 11:45] - core_claim
+- A 300-example wider-beam TriviaQA run completed successfully and regenerated `scoring/scores.json`.
+- DINCO improved over both raw verbalized confidence and self-consistency on the main benefit metrics: ECE, Brier score, and AUROC.
+- The saturation/distinctness constraint metric remained high for DINCO (`delta001` = 0.993), matching the paper's non-saturation claim direction.
+- The no-NLI ablation remains mixed, so secondary claims are not yet claimed.
+
+### [2026-06-20 12:18] - core_claim
+- The full 1000-example TriviaQA reproduction completed successfully and `validate.py --compare` passed.
+- DINCO again improved over both raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC.
+- DINCO's distinctness/saturation diagnostic stayed high (`delta001` = 0.995), satisfying the core constraint measured in this gym.
+- The NLI ablation still favored the no-NLI variant on this reproduction, so the milestone remains `core_claim` rather than `secondary_claims`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
