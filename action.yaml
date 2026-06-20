@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Continuing-agent smoke test: run the audited DINCO implementation on 8 TriviaQA validation examples with local Qwen3-1.7B and NLI weights, then evaluate and compare scores."
+milestone: method_runs
+notes: "Core-claim attempt: run DINCO on a clean deterministic random sample of 200 TriviaQA validation examples with Qwen3-1.7B, then evaluate calibration and NLI ablation metrics."
