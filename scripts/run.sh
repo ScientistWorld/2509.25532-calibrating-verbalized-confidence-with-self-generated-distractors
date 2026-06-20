@@ -15,7 +15,7 @@ cd /home/user
 
 export TRANSFORMERS_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
-export DINCO_LIMIT="${DINCO_LIMIT:-200}"
+export DINCO_LIMIT="${DINCO_LIMIT:-1000}"
 export DINCO_SAMPLE_SEED="${DINCO_SAMPLE_SEED:-13}"
 
 bash scripts/method.sh

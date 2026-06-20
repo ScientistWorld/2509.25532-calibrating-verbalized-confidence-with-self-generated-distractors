@@ -20,4 +20,9 @@
 - The 8-example prefix had 0 correct answers, so it is only evidence that the method runs; it is not a core-claim result.
 - Updated the data loader to use a deterministic random TriviaQA validation sample, matching the paper's sampled evaluation more closely than a prefix.
 
+### [2026-06-20 10:53] - method_runs
+- A deterministic 200-example TriviaQA run completed successfully with valid VC, SC, NVC, DINCO, and no-NLI ablation scores.
+- DINCO improved over raw verbalized confidence on ECE, Brier, and AUROC, but SC remained slightly stronger on the small probe.
+- Updated self-consistency to use hard bidirectional NLI matches, matching the paper's definition of SC as a proportion of semantically equivalent sampled answers.
+
 ## Stop Justification

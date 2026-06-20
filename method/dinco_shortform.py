@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 from pathlib import Path
 
@@ -37,6 +36,8 @@ PTRUE_PROMPT = """Below is a question and a candidate answer. Your task is to de
 Question: {question}
 Candidate answer: {candidate_answer}
 """
+
+ENTAILMENT_MATCH_THRESHOLD = 0.5
 
 
 def clean_answer(text: str) -> str:
@@ -137,13 +138,14 @@ class NLI:
 
 
 def sc_confidence(nli: NLI, main_claim: str, sampled_claims: list[str]) -> float:
+    """Paper SC: proportion of sampled answers semantically equivalent to the main answer."""
     if not sampled_claims:
         return 1.0
     matches = 1.0
     for claim in sampled_claims:
         entail_a, _ = nli.probs(main_claim, claim)
         entail_b, _ = nli.probs(claim, main_claim)
-        matches += min(entail_a, entail_b)
+        matches += float(min(entail_a, entail_b) >= ENTAILMENT_MATCH_THRESHOLD)
     return matches / (len(sampled_claims) + 1)
 
 
