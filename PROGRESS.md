@@ -11,6 +11,7 @@
 - A deterministic 200-example random TriviaQA run completed successfully and produced valid `scores.json` entries for VC, SC, NVC, DINCO, and the no-NLI ablation.
 - A 1000-example paper-scale run completed successfully after hardening SC to use bidirectional NLI matches.
 - A 300-example wider-beam run completed successfully after removing the offline-incompatible grouped-beam fallback. This run supports the paper's core claim.
+- A full 1000-example wider-beam reproduction completed successfully and supports the paper's core claim at the paper's TriviaQA sample size.
 
 ## Results
 
@@ -45,6 +46,15 @@ The 300-example wider-beam run produced:
 
 This reaches `core_claim`: DINCO improves over raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC, while preserving a high distinctness/saturation diagnostic (`delta001` = 0.993). The wider beam raised usable distractor coverage to 3.39 distractors per example on average, with 149/300 examples obtaining all five distractors. The NLI ablation is still mixed, so secondary claims are not claimed.
 
+The full 1000-example wider-beam reproduction produced:
+
+- VC: ECE 0.465, Brier 0.444, AUROC 0.726, accuracy 0.305.
+- SC: ECE 0.241, Brier 0.236, AUROC 0.764.
+- NVC: ECE 0.149, Brier 0.210, AUROC 0.749.
+- DINCO: ECE 0.193, Brier 0.200, AUROC 0.790.
+
+This confirms the core claim at the paper's sample size: DINCO improves over both raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC, while keeping confidence values unsaturated (`delta001` = 0.995). Distractor coverage improved relative to the first full run: the final run averaged 3.44 usable distractors per example, with 518/1000 examples obtaining all five and 124/1000 obtaining none. The NLI-weighting ablation remains unreproduced: the no-NLI variants were stronger than the NLI-weighted variants in this reproduction.
+
 Paper reference targets currently recorded:
 
 - TriviaQA Qwen3-1.7B: VC, SC, NVC, and DINCO ECE/Brier/AUROC from Table 1.
@@ -53,9 +63,9 @@ Paper reference targets currently recorded:
 
 ## Remaining
 
-- Run `scripts/reproduce.sh` for the full 1000-example paper-scale reproduction with the widened ordinary beam fallback.
-- If the 1000-example run preserves the 300-example improvement, update results and consider `core_claim_plus`.
-- If the no-NLI ablation remains stronger than NLI weighting, diagnose NLI label mapping, claim construction, and distractor redundancy before claiming secondary results.
+- Improve the NLI-weighting ablation if continuing: no-NLI currently outperforms NLI weighting, contrary to the paper's Table 5 direction.
+- Add another setting such as a second model or dataset before claiming `core_claim_plus`; the current reproduction is one paper-scale TriviaQA setting.
+- Diagnose remaining gaps through NLI label mapping, claim construction, distractor redundancy, and possibly the correctness judge difference.
 
 ## Issues
 
@@ -65,9 +75,10 @@ Paper reference targets currently recorded:
 - The 8-example prefix was not representative enough for a calibration benchmark because it produced no positive labels. The loader now supports deterministic random sampling from the validation split.
 - The first 1000-example paper-scale attempt produced too few distinct beam distractors, weakening NVC.
 - The first wider-beam retry failed because grouped beam search requires a remote Transformers custom generator. The method now uses only ordinary beam search, with a wider fallback beam, so it remains self-contained on offline compute nodes.
+- The final 1000-example run supports the central DINCO-vs-baseline result, but it does not reproduce the paper's NLI ablation direction; no-NLI remains stronger on this local exact-match evaluation.
 
 ## Deviations from Paper
 
-- **Scale:** The paper evaluates 1000 sampled TriviaQA examples. The completed 300-example deterministic random run is the minimum core-claim reproduction. The next submitted job uses the paper's 1000-example sample size with the same generation, confidence, distractor, NLI-weighting, and evaluation procedure.
+- **Scale:** The paper evaluates 1000 sampled TriviaQA examples. The final reproduction uses 1000 deterministic-random TriviaQA validation examples with the same generation, confidence, distractor, NLI-weighting, and evaluation procedure.
 - **Correctness judge:** The paper uses an LLM judge for correctness in some QA settings. This gym uses TriviaQA answer aliases with normalized exact/substring matching so `eval/` remains self-contained, reusable, and independent of `method/`. This changes the evaluator, not the DINCO algorithm.
 - **Reference alignment:** The core reproduction uses the paper's Qwen3-1.7B open-model setting. The NLI ablation reference values in Table 5 are for Qwen3-8B, so the ablation is treated as a component-direction check rather than an exact numeric target for the first 1.7B run.

@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Run the full 1000-example TriviaQA reproduction with ordinary beam search plus a 40-beam fallback to confirm the 300-example core-claim result at the paper's evaluation scale."
+notes: "Full 1000-example TriviaQA reproduction completed. DINCO improves over VC and SC on ECE, Brier, and AUROC with high distinctness; NLI ablation remains mixed, so final milestone is core_claim."

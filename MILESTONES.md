@@ -41,4 +41,10 @@
 - The saturation/distinctness constraint metric remained high for DINCO (`delta001` = 0.993), matching the paper's non-saturation claim direction.
 - The no-NLI ablation remains mixed, so secondary claims are not yet claimed.
 
+### [2026-06-20 12:18] - core_claim
+- The full 1000-example TriviaQA reproduction completed successfully and `validate.py --compare` passed.
+- DINCO again improved over both raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC.
+- DINCO's distinctness/saturation diagnostic stayed high (`delta001` = 0.995), satisfying the core constraint measured in this gym.
+- The NLI ablation still favored the no-NLI variant on this reproduction, so the milestone remains `core_claim` rather than `secondary_claims`.
+
 ## Stop Justification
