@@ -1,0 +1,84 @@
+{
+  "experiments": {
+    "triviaqa_qwen3_1_7b_nli_ablation": {
+      "results": {
+        "dinco": {
+          "accuracy": 0.0,
+          "auc": NaN,
+          "brier": 0.2922628904670408,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "ece": 0.4993734565902538,
+          "n": 8
+        },
+        "dinco_no_nli": {
+          "accuracy": 0.0,
+          "auc": NaN,
+          "brier": 0.23417986800826096,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "ece": 0.4532297134659373,
+          "n": 8
+        },
+        "nvc": {
+          "accuracy": 0.0,
+          "auc": NaN,
+          "brier": 0.4493792015196456,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "ece": 0.6125061690864537,
+          "n": 8
+        },
+        "nvc_no_nli": {
+          "accuracy": 0.0,
+          "auc": NaN,
+          "brier": 0.34391582276732025,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "ece": 0.5202186828378208,
+          "n": 8
+        }
+      }
+    },
+    "triviaqa_qwen3_1_7b_shortform": {
+      "results": {
+        "dinco": {
+          "accuracy": 0.0,
+          "auc": NaN,
+          "brier": 0.2922628904670408,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "ece": 0.4993734565902538,
+          "n": 8
+        },
+        "nvc": {
+          "accuracy": 0.0,
+          "auc": NaN,
+          "brier": 0.4493792015196456,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "ece": 0.6125061690864537,
+          "n": 8
+        },
+        "sc": {
+          "accuracy": 0.0,
+          "auc": NaN,
+          "brier": 0.17953823002481603,
+          "delta0": 1.0,
+          "delta001": 0.8928571428571429,
+          "ece": 0.38624074409405385,
+          "n": 8
+        },
+        "vc": {
+          "accuracy": 0.0,
+          "auc": NaN,
+          "brier": 0.5813581123948097,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "ece": 0.719879150390625,
+          "n": 8
+        }
+      }
+    }
+  }
+}
