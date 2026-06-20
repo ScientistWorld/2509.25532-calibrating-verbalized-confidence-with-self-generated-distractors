@@ -15,7 +15,7 @@ cd /home/user
 
 export TRANSFORMERS_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
-export DINCO_LIMIT="${DINCO_LIMIT:-40}"
+export DINCO_LIMIT="${DINCO_LIMIT:-8}"
 
 bash scripts/method.sh
 python validate.py --compare

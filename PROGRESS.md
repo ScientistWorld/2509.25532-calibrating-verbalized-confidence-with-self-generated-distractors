@@ -28,6 +28,7 @@ Paper reference targets currently recorded:
 
 - The compute nodes have no internet, so all HuggingFace model loading is forced through local paths and offline environment variables.
 - The first job uses Qwen3-1.7B to fit the budget. This is one of the paper's evaluated models, but the NLI ablation reference table was reported for Qwen3-8B.
+- Continuing-agent audit on 2026-06-20 found no completed `scoring/scores.json` or job logs in the workspace, so the next step is another smoke submission.
 
 ## Deviations from Paper
 
