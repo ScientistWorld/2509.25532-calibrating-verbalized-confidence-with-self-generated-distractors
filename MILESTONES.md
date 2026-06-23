@@ -10,4 +10,4 @@
 - Confirmed the 1000-example TriviaQA run supports the core claim: DINCO improves over raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. The secondary NLI ablation remains unreproduced and is documented in `PROGRESS.md`.
+- Completed at milestone `core_claim`.

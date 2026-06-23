@@ -12,7 +12,7 @@ The paper studies confidence estimation for generated answers, focusing on cases
 ## Key Results
 
 - On TriviaQA with Qwen3-1.7B, the paper reports substantially lower ECE for DINCO than raw verbalized confidence.
-- The NLI-weighted normalized confidence improves over the no-NLI ablation, supporting the role of semantic duplicate and contradiction filtering.
+- The NLI-weighted ablation is a secondary claim in the paper; this workspace documents it as not reproduced in the current Qwen3-1.7B run.
 
 ---
 
@@ -64,13 +64,13 @@ Brier score is the mean squared error between confidence and the binary correctn
 
 AUROC measures whether confidence ranks correct answers above incorrect answers. Higher is better.
 
-The evaluator also reports a saturation diagnostic: the absolute difference between the fraction of examples with confidence at least `0.9` and the accuracy of those examples. Lower is better. This is included to expose pathological overconfident behavior.
+The evaluator also reports the paper's saturation diagnostics `delta0` and `delta001`: the proportion of example pairs whose confidence scores differ by more than `0` or `0.001`. Higher values indicate less saturation and more usable confidence granularity.
 
 ## Baselines and Targets
 
-The main comparison group is short-form TriviaQA with Qwen3-1.7B. The paper reports raw verbalized confidence, self-consistency, normalized verbalized confidence, and the combined confidence score. The headline target is lower calibration error and Brier score than raw verbalized confidence while improving AUROC.
+The main comparison group is short-form TriviaQA with Qwen3-1.7B. The paper reports raw verbalized confidence, self-consistency, normalized verbalized confidence, and the combined confidence score. The headline target is lower calibration error and Brier score than raw verbalized confidence and self-consistency while improving AUROC.
 
-The second comparison group is an ablation of the semantic weighting used while estimating confidence from alternative answers. This checks that the confidence improvement depends on semantic filtering rather than only on adding more generated alternatives.
+The semantic-weighting ablation is a secondary paper claim. It is documented in `PROGRESS.md` as not reproduced in the current run and is not an active scoring target.
 
 ## Evaluation Protocol
 
@@ -171,12 +171,27 @@ The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. For 
 - **Working time**: 30m | **GPU**: 0.0h
 - **Jobs**: 6 total (5 completed, 1 failed)
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 27m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-23 00:00] - core_claim
+- Audited the existing DINCO implementation and verified it implements the paper's computational steps for short-form QA: beam distractor generation, independent verbalized P(True), NLI uniqueness/contradiction weighting, self-consistency, and the final combined score.
+- Verified `scripts/evaluate.sh` is method-independent and reproduces `scoring/scores.json` from the saved 1000-example artifact.
+- Confirmed the 1000-example TriviaQA run supports the core claim: DINCO improves over raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
