@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run evaluate_train.sh and evaluate_test.sh against the saved final TriviaQA artifact; populate scores_train/test."
+notes: "Manifest train/test split; 54 train metric values, 54 test metric values across 6 confidence methods; train/test gaps are modest and non-identical (e.g. dinco ECE 0.1789 vs 0.2080, nvc_no_nli ECE 0.0654 vs 0.0740); no nulls or saturation caveats."
