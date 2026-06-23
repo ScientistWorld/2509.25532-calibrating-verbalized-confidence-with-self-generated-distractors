@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-23 03:51] - core_claim
+- Final audit kept the milestone at `core_claim`.
+- Added `log_loss` and `top_half_error` to the standalone evaluator so `scores.json` matches the advertised metric schema.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+
 ### [2026-06-23 03:23] - core_claim
 - Continuing-agent audit confirmed the implementation is the paper's DINCO algorithm rather than a surrogate.
 - Re-ran lightweight validation and standalone evaluation checks against the saved 1000-example artifact.

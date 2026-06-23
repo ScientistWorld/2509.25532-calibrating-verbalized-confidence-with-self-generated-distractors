@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from data.triviaqa import is_correct
-from metrics import auc, brier, distinct_delta, ece
+from metrics import auc, brier, distinct_delta, ece, log_loss, top_half_error
 
 
 METHOD_FIELDS = {
@@ -42,7 +42,9 @@ def score_rows(rows: list[dict]) -> dict:
         results[method] = {
             "ece": ece(y, scores),
             "brier": brier(y, scores),
+            "log_loss": log_loss(y, scores),
             "auc": auc(y, scores),
+            "top_half_error": top_half_error(y, scores),
             "delta0": distinct_delta(scores, 0.0),
             "delta001": distinct_delta(scores, 0.001),
             "accuracy": sum(y) / len(y) if y else None,

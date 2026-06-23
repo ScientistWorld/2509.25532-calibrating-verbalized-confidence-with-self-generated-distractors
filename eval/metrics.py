@@ -32,6 +32,17 @@ def brier(labels: list[int], scores: list[float]) -> float:
     return sum((label - score) ** 2 for label, score in zip(labels, scores)) / len(labels)
 
 
+def log_loss(labels: list[int], scores: list[float]) -> float:
+    if not labels:
+        return math.nan
+    eps = 1e-6
+    clipped = [min(1.0 - eps, max(eps, score)) for score in scores]
+    return -sum(
+        label * math.log(score) + (1 - label) * math.log(1.0 - score)
+        for label, score in zip(labels, clipped)
+    ) / len(labels)
+
+
 def auc(labels: list[int], scores: list[float]) -> float:
     positives = [s for y, s in zip(labels, scores) if y == 1]
     negatives = [s for y, s in zip(labels, scores) if y == 0]
@@ -58,3 +69,12 @@ def distinct_delta(scores: list[float], eps: float) -> float:
             if abs(scores[i] - scores[j]) > eps:
                 count += 1
     return count / total
+
+
+def top_half_error(labels: list[int], scores: list[float]) -> float:
+    if not labels:
+        return math.nan
+    ranked = sorted(zip(scores, labels), reverse=True)
+    cutoff = max(1, len(ranked) // 2)
+    chosen = ranked[:cutoff]
+    return sum(1 - label for _, label in chosen) / len(chosen)

@@ -4,6 +4,7 @@
 
 - A continuing-agent audit on 2026-06-23 verified the saved reproduction and restored `core_claim` from the reset `method_runs` baseline.
 - The continuing audit also hardened the gym: `eval/` now recomputes answer correctness from `main_answer` and TriviaQA aliases instead of trusting method-supplied labels, and `scripts/method.sh` defaults to the 1000-example benchmark size.
+- A final packaging audit on 2026-06-23 aligned the standalone evaluator with the advertised metric schema by adding `log_loss` and `top_half_error` to `scoring/scores.json`.
 - Read the DINCO paper and extracted the short-form QA method, metrics, and reported TriviaQA reference numbers.
 - Implemented the paper's DINCO computation for short-form QA in `method/dinco_shortform.py`: main answer generation, verbalized P(True), beam distractors, NLI-based duplicate/contradiction weighting, normalized verbalized confidence, self-consistency, and final DINCO averaging.
 - Implemented method-independent data loading and correctness checks in `data/triviaqa.py`.
@@ -50,10 +51,10 @@ This reaches `core_claim`: DINCO improves over raw verbalized confidence and sel
 
 The full 1000-example wider-beam reproduction produced:
 
-- VC: ECE 0.465, Brier 0.444, AUROC 0.726, accuracy 0.305.
-- SC: ECE 0.241, Brier 0.236, AUROC 0.764.
-- NVC: ECE 0.149, Brier 0.210, AUROC 0.749.
-- DINCO: ECE 0.193, Brier 0.200, AUROC 0.790.
+- VC: ECE 0.465, Brier 0.444, log loss 1.748, AUROC 0.726, top-half error 0.560, accuracy 0.305.
+- SC: ECE 0.241, Brier 0.236, log loss 1.505, AUROC 0.764, top-half error 0.500.
+- NVC: ECE 0.149, Brier 0.210, log loss 0.692, AUROC 0.749, top-half error 0.546.
+- DINCO: ECE 0.193, Brier 0.200, log loss 0.674, AUROC 0.790, top-half error 0.516.
 
 This confirms the core claim at the paper's sample size: DINCO improves over both raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC, while keeping confidence values unsaturated (`delta001` = 0.995). Distractor coverage improved relative to the first full run: the final run averaged 3.44 usable distractors per example, with 518/1000 examples obtaining all five and 124/1000 obtaining none. The NLI-weighting ablation remains unreproduced: the no-NLI variants were stronger than the NLI-weighted variants in this reproduction.
 
@@ -79,6 +80,7 @@ The Table 5 NLI ablation is documented as an unreproduced secondary result rathe
 - The first 1000-example paper-scale attempt produced too few distinct beam distractors, weakening NVC.
 - The first wider-beam retry failed because grouped beam search requires a remote Transformers custom generator. The method now uses only ordinary beam search, with a wider fallback beam, so it remains self-contained on offline compute nodes.
 - The final 1000-example run supports the central DINCO-vs-baseline result, but it does not reproduce the paper's NLI ablation direction; no-NLI remains stronger on this local exact-match evaluation.
+- `python validate.py --compare` passes after the evaluator refresh, including full, train-slice, and held-out test-slice score files.
 
 ## Deviations from Paper
 

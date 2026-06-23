@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Packaged downloads with executable public fetches and repo-relative paths for fresh-clone reproduction."
+notes: "Core DINCO claim reproduced on 1000 TriviaQA examples; final evaluator and train/test scoring checks pass."
