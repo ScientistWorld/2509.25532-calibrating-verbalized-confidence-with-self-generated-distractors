@@ -68,19 +68,19 @@ The evaluator also reports the paper's saturation diagnostics `delta0` and `delt
 
 ## Baselines and Targets
 
-The main comparison group is short-form TriviaQA with Qwen3-1.7B. The paper reports raw verbalized confidence, self-consistency, normalized verbalized confidence, and the combined confidence score. The headline target is lower calibration error and Brier score than raw verbalized confidence and self-consistency while improving AUROC.
+The main comparison group is short-form TriviaQA with Qwen3-1.7B. The benchmark compares multiple confidence scores for the same generated answers. The headline target is lower calibration error and Brier score than simple confidence baselines while improving AUROC.
 
-The semantic-weighting ablation is a secondary paper claim. It is documented in `PROGRESS.md` as not reproduced in the current run and is not an active scoring target.
+Secondary component checks from the paper are documented in `PROGRESS.md` when available. They are not active scoring targets for the current gym unless they appear in `scoring/scores.json`.
 
 ## Evaluation Protocol
 
-Evaluation reads a JSONL artifact containing one row per question. Each row must include the generated answer, a binary correctness label, and one or more confidence fields. The standard script is:
+Evaluation reads a JSONL artifact containing one row per question. Each row must include the generated answer, accepted answer aliases, and confidence fields named `<method>_confidence` for each method key being scored in `scoring/reference.json`. The evaluator recomputes correctness from the generated answer and aliases. The standard script is:
 
 ```bash
 scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl
 ```
 
-The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. Runs use a deterministic random sample controlled by `DINCO_SAMPLE_SEED`, with larger runs using the same preprocessing and metric code.
+The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. Runs use a deterministic random sample, with larger runs using the same preprocessing and metric code.
 
 ---
 
@@ -281,6 +281,39 @@ The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. Runs
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-23 03:23] - core_claim
+- Continuing-agent audit confirmed the implementation is the paper's DINCO algorithm rather than a surrogate.
+- Re-ran lightweight validation and standalone evaluation checks against the saved 1000-example artifact.
+- Fixed stale documentation that described deterministic random sampling as prefix evaluation.
+- Hardened evaluation so labels are recomputed from `main_answer` and TriviaQA aliases instead of trusting method-supplied correctness.
+- Aligned `scripts/method.sh`'s default with the scored 1000-example benchmark size.
+
+### [2026-06-23 03:20] - core_claim
+- Verified the saved 1000-example TriviaQA Qwen3-1.7B run in `checkpoints/dinco/triviaqa_outputs.jsonl`.
+- `python validate.py --compare` passes with reusable scoring output in `scoring/scores.json`.
+- DINCO improves over raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC in the reproduced setting, while keeping the saturation diagnostic high.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 7 total (6 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-23 03:58] - core_claim
+- Final verification confirmed the `core_claim` milestone remains justified.
+- Removed method-specific wording from strict method-agnostic evaluation documentation.
+- Refactored the standalone evaluator to derive scored method keys from `scoring/reference.json`.
+- Verified download URLs and reran `python validate.py --compare`; all checks passed.
+
+### [2026-06-23 03:51] - core_claim
+- Final audit kept the milestone at `core_claim`.
+- Added `log_loss` and `top_half_error` to the standalone evaluator so `scores.json` matches the advertised metric schema.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
 
 ### [2026-06-23 03:23] - core_claim
 - Continuing-agent audit confirmed the implementation is the paper's DINCO algorithm rather than a surrogate.
