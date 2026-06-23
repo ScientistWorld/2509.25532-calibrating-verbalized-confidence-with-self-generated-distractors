@@ -14,10 +14,10 @@
         "n": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
-        "vc": {"type": "baseline", "ece": 0.387, "brier": 0.383, "auc": 0.720, "delta0": 0.670, "delta001": 0.605},
-        "sc": {"type": "baseline", "ece": 0.233, "brier": 0.229, "auc": 0.780, "delta0": 0.734, "delta001": 0.734},
+        "vc": {"type": "baseline", "ece": 0.387, "brier": 0.383, "auc": 0.720},
+        "sc": {"type": "baseline", "ece": 0.233, "brier": 0.229, "auc": 0.780},
         "nvc": {"type": "proposed", "ece": 0.084, "brier": 0.164, "auc": 0.806},
-        "dinco": {"type": "proposed", "ece": 0.177, "brier": 0.179, "auc": 0.835, "delta0": 0.998, "delta001": 0.984}
+        "dinco": {"type": "proposed", "ece": 0.177, "brier": 0.179, "auc": 0.835}
       }
     }
   }

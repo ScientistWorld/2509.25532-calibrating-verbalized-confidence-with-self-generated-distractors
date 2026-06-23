@@ -26,7 +26,10 @@ if [ ! -e data/downloads/trivia_qa/rc.nocontext/validation-00000-of-00001.parque
     https://huggingface.co/datasets/mandarjoshi/trivia_qa/resolve/main/rc.nocontext/validation-00000-of-00001.parquet
 fi
 
-if [ ! -e data/downloads/models/Qwen3-1.7B/config.json ]; then
+if [ ! -e data/downloads/models/Qwen3-1.7B/config.json ] || \
+   [ ! -e data/downloads/models/Qwen3-1.7B/model.safetensors.index.json ] || \
+   [ ! -e data/downloads/models/Qwen3-1.7B/model-00001-of-00002.safetensors ] || \
+   [ ! -e data/downloads/models/Qwen3-1.7B/model-00002-of-00002.safetensors ]; then
   python - <<'PY'
 from huggingface_hub import snapshot_download
 snapshot_download(
@@ -37,7 +40,8 @@ snapshot_download(
 PY
 fi
 
-if [ ! -e data/downloads/models/DeBERTa-v3-base-mnli-fever-anli/config.json ]; then
+if [ ! -e data/downloads/models/DeBERTa-v3-base-mnli-fever-anli/config.json ] || \
+   [ ! -e data/downloads/models/DeBERTa-v3-base-mnli-fever-anli/model.safetensors ]; then
   python - <<'PY'
 from huggingface_hub import snapshot_download
 snapshot_download(

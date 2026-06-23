@@ -58,7 +58,7 @@ This confirms the core claim at the paper's sample size: DINCO improves over bot
 Paper reference targets currently recorded:
 
 - TriviaQA Qwen3-1.7B: VC, SC, NVC, and DINCO ECE/Brier/AUROC from Table 1.
-- Saturation distinctness diagnostic `delta0`/`delta001` for VC, SC, and DINCO from Table 4.
+- Saturation distinctness diagnostic `delta0`/`delta001` is measured in `scores.json` as a gym constraint. The paper's Table 4 reports those values for Qwen3-8B, not Qwen3-1.7B, so they are not used as numeric references for this experiment.
 
 The Table 5 NLI ablation is documented as an unreproduced secondary result rather than an active scoring target. The local 1.7B run contradicted the paper's ablation direction, and leaving that unsupported result in `scores.json` makes validation fail.
 
