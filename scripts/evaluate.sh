@@ -6,7 +6,9 @@
 # paper's method code is hidden from a scientist agent.
 #
 # Design it so that anyone following the same output format can run
-# this script to evaluate their results.
+# this script to evaluate their results. Confidence fields are named
+# <method>_confidence and the scored method keys are read from
+# scoring/reference.json.
 #
 # OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
 # a JSON dict nested by experiment, e.g.:

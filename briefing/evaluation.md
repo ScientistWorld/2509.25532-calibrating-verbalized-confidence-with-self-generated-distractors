@@ -14,16 +14,16 @@ The evaluator also reports the paper's saturation diagnostics `delta0` and `delt
 
 ## Baselines and Targets
 
-The main comparison group is short-form TriviaQA with Qwen3-1.7B. The paper reports raw verbalized confidence, self-consistency, normalized verbalized confidence, and the combined confidence score. The headline target is lower calibration error and Brier score than raw verbalized confidence and self-consistency while improving AUROC.
+The main comparison group is short-form TriviaQA with Qwen3-1.7B. The benchmark compares multiple confidence scores for the same generated answers. The headline target is lower calibration error and Brier score than simple confidence baselines while improving AUROC.
 
-The semantic-weighting ablation is a secondary paper claim. It is documented in `PROGRESS.md` as not reproduced in the current run and is not an active scoring target.
+Secondary component checks from the paper are documented in `PROGRESS.md` when available. They are not active scoring targets for the current gym unless they appear in `scoring/scores.json`.
 
 ## Evaluation Protocol
 
-Evaluation reads a JSONL artifact containing one row per question. Each row must include the generated answer, a binary correctness label, and one or more confidence fields. The standard script is:
+Evaluation reads a JSONL artifact containing one row per question. Each row must include the generated answer, accepted answer aliases, and confidence fields named `<method>_confidence` for each method key being scored in `scoring/reference.json`. The evaluator recomputes correctness from the generated answer and aliases. The standard script is:
 
 ```bash
 scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl
 ```
 
-The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. Runs use a deterministic random sample controlled by `DINCO_SAMPLE_SEED`, with larger runs using the same preprocessing and metric code.
+The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. Runs use a deterministic random sample, with larger runs using the same preprocessing and metric code.

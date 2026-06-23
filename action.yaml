@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core DINCO claim reproduced on 1000 TriviaQA examples; final evaluator and train/test scoring checks pass."
+notes: "Final verification passed; gym is ready at core_claim with method-agnostic docs and reusable evaluation."

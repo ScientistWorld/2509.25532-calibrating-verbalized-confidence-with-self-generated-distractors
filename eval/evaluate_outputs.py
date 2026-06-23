@@ -11,14 +11,9 @@ from data.triviaqa import is_correct
 from metrics import auc, brier, distinct_delta, ece, log_loss, top_half_error
 
 
-METHOD_FIELDS = {
-    "vc": "vc_confidence",
-    "sc": "sc_confidence",
-    "nvc": "nvc_confidence",
-    "dinco": "dinco_confidence",
-    "nvc_no_nli": "nvc_no_nli_confidence",
-    "dinco_no_nli": "dinco_no_nli_confidence",
-}
+ROOT = Path(__file__).resolve().parents[1]
+EXPERIMENT = "triviaqa_qwen3_1_7b_shortform"
+REFERENCE = ROOT / "scoring" / "reference.json"
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -31,10 +26,33 @@ def read_jsonl(path: Path) -> list[dict]:
     return rows
 
 
-def score_rows(rows: list[dict]) -> dict:
+def reference_methods(path: Path = REFERENCE) -> list[str]:
+    reference = json.loads(path.read_text())
+    return sorted(reference["experiments"][EXPERIMENT]["results"].keys())
+
+
+def method_fields(rows: list[dict], methods: list[str]) -> dict[str, str]:
+    discovered = {
+        key[: -len("_confidence")]: key
+        for row in rows
+        for key, value in row.items()
+        if key.endswith("_confidence") and value is not None
+    }
+    missing = [method for method in methods if method not in discovered]
+    if missing:
+        raise KeyError(
+            "input artifact is missing confidence fields for reference methods: "
+            + ", ".join(missing)
+        )
+    return {method: discovered[method] for method in methods}
+
+
+def score_rows(rows: list[dict], methods: dict[str, str]) -> dict:
     results = {}
-    for method, field in METHOD_FIELDS.items():
+    for method, field in methods.items():
         available = [row for row in rows if field in row and row[field] is not None]
+        if len(available) != len(rows):
+            raise KeyError(f"method {method!r} is missing {field!r} on some rows")
         if not available:
             continue
         y = [label_for_row(row) for row in available]
@@ -64,10 +82,6 @@ def label_for_row(row: dict) -> int:
     return int(is_correct(str(row["main_answer"]), list(row["aliases"])))
 
 
-def filter_methods(results: dict, names: list[str]) -> dict:
-    return {name: results[name] for name in names if name in results}
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="checkpoints/dinco/triviaqa_outputs.jsonl")
@@ -75,11 +89,10 @@ def main() -> None:
     args = parser.parse_args()
 
     rows = read_jsonl(Path(args.input))
-    all_results = score_rows(rows)
     scores = {
         "experiments": {
-            "triviaqa_qwen3_1_7b_shortform": {
-                "results": filter_methods(all_results, ["vc", "sc", "nvc", "dinco"]),
+            EXPERIMENT: {
+                "results": score_rows(rows, method_fields(rows, reference_methods())),
             }
         }
     }

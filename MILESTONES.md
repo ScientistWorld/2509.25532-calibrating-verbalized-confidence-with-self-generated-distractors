@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-23 03:58] - core_claim
+- Final verification confirmed the `core_claim` milestone remains justified.
+- Removed method-specific wording from strict method-agnostic evaluation documentation.
+- Refactored the standalone evaluator to derive scored method keys from `scoring/reference.json`.
+- Verified download URLs and reran `python validate.py --compare`; all checks passed.
+
 ### [2026-06-23 03:51] - core_claim
 - Final audit kept the milestone at `core_claim`.
 - Added `log_loss` and `top_half_error` to the standalone evaluator so `scores.json` matches the advertised metric schema.
