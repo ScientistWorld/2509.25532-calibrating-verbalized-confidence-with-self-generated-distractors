@@ -1,20 +1,10 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Score the visible train split and held-out test split from the saved final
+# method artifact. This is post-hoc evaluation only; no retraining or inference.
 
 set -e
 
 cd /home/user
 
-export TRANSFORMERS_OFFLINE=1
-export HF_DATASETS_OFFLINE=1
-
-bash scripts/reproduce.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh checkpoints/dinco/triviaqa_outputs.jsonl
+bash scripts/evaluate_test.sh checkpoints/dinco/triviaqa_outputs.jsonl
