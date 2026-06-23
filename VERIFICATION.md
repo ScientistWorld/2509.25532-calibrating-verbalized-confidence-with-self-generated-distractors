@@ -6,17 +6,17 @@ The workspace entered final verification at `core_claim`. The claimed milestone 
 
 ## Issues Found
 
-- **Minor:** `briefing/evaluation.md`, a strict method-agnostic file, named paper-specific confidence variants and an implementation-specific environment variable.
-- **Minor:** `eval/evaluate_outputs.py` hardcoded the paper method identifiers instead of deriving scored method keys from the benchmark schema.
-- **Cosmetic:** The top-level evaluation script did not clearly document how JSONL confidence fields map to scored method keys.
+- **Minor:** Generated CUDA cache, job logs, and agent trajectory files were still tracked in git. This polluted the research gym repository but did not affect the reproduced scores or method implementation.
+- No critical issues found in method fidelity, scoring accuracy, problem/solution separation, download portability, or train/test evaluation wiring.
 
 ## Fixes Applied
 
-- Rewrote the relevant `briefing/evaluation.md` text to describe the comparison and JSONL artifact contract without leaking the paper method.
-- Refactored `eval/evaluate_outputs.py` so it reads method keys from `scoring/reference.json` and discovers matching `<method>_confidence` fields in the saved artifact.
-- Updated `scripts/evaluate.sh` comments to document the reusable confidence-field interface.
-- Verified all download URLs with `curl -I -L --max-time 15`; the TriviaQA parquet, Qwen3-1.7B config, and NLI model config resolve successfully.
-- Re-ran `bash scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl` and `python validate.py --compare`; all checks pass.
+- Added `.nv/` to `.gitignore`.
+- Removed `.nv/`, `jobs/`, and `trajectory/` from git tracking so generated local artifacts are not shipped with the gym.
+- Verified all download URLs with `curl -L --max-time 15`; the TriviaQA parquet, Qwen3-1.7B config, and NLI model config resolve successfully.
+- Re-ran `bash scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl`; it works standalone and rewrites `scoring/scores.json` from saved method outputs.
+- Re-ran `python validate.py --compare`; all scoring, import-separation, shared-reference, train/test independence, method-key, and output-differentiation checks pass.
+- Spot-checked the Qwen3-1.7B reference metrics against the paper's Table 1; the listed values match the published ECE, Brier score, and AUROC numbers.
 
 ## Final Judgment
 
