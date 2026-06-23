@@ -2,6 +2,8 @@
 
 ## What Works
 
+- A 2026-06-23 final audit confirmed the implementation is not a surrogate: it follows the paper's short-form DINCO computation with independent P(True) validation, beam distractors, NLI reweighting, NVC, SC, and a 50/50 DINCO score.
+- `python validate.py --compare` passed again after this audit, including reusable scoring, train/test split checks, and method/eval import separation.
 - A continuing-agent audit on 2026-06-23 verified the saved reproduction and restored `core_claim` from the reset `method_runs` baseline.
 - The continuing audit also hardened the gym: `eval/` now recomputes answer correctness from `main_answer` and TriviaQA aliases instead of trusting method-supplied labels, and `scripts/method.sh` defaults to the 1000-example benchmark size.
 - A final packaging audit on 2026-06-23 aligned the standalone evaluator with the advertised metric schema by adding `log_loss` and `top_half_error` to `scoring/scores.json`.

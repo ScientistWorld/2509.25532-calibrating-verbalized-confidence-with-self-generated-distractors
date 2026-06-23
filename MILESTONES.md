@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-23 04:02] - core_claim
+- Independent audit confirmed the implementation remains identifiable as the paper's short-form DINCO algorithm: P(True) validation, beam-generated distractors, NLI uniqueness/contradiction weighting, NVC, SC, and the DINCO average are all implemented in `method/dinco_shortform.py`.
+- Re-ran `python validate.py --compare`; all scoring, train/test split, and import-separation checks passed.
+- No additional job submitted because the current `scripts/run.sh` would only re-score the saved artifact and the workspace is already packaged at `core_claim`.
+
 ### [2026-06-23 03:58] - core_claim
 - Final verification confirmed the `core_claim` milestone remains justified.
 - Removed method-specific wording from strict method-agnostic evaluation documentation.
