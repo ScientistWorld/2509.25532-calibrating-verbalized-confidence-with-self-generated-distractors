@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: ""
+notes: "Improvements: fixed train/test split leakage with row-key manifests, grouped duplicate TriviaQA keys, added log_loss and top_half_error metrics, completed metric descriptions. Notes: see DESIGN_NOTES.md."

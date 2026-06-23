@@ -18,7 +18,7 @@ from data.triviaqa import is_correct  # noqa: E402
 
 
 EXPERIMENT = "triviaqa_qwen3_1_7b_shortform"
-SPLIT_SEED = "dinco-triviaqa-calibration-v1"
+ROW_IDS = Path(__file__).with_name("row_ids.txt")
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -37,22 +37,31 @@ def label_for_row(row: dict) -> int:
     return int(is_correct(str(row["main_answer"]), list(row["aliases"])))
 
 
-def split_key(row: dict) -> str:
-    row_id = row.get("id") or row.get("question") or json.dumps(row, sort_keys=True)
-    return hashlib.sha256(f"{SPLIT_SEED}:train-test:{row_id}".encode()).hexdigest()
+def row_key(row: dict) -> str:
+    if "id" not in row or "question" not in row:
+        raise KeyError("evaluation rows must include stable id and question fields")
+    payload = json.dumps({"id": str(row["id"]), "question": str(row["question"])}, sort_keys=True)
+    return hashlib.sha256(payload.encode()).hexdigest()
 
 
 def select_test_rows(rows: list[dict]) -> list[dict]:
-    """Complement of eval/train's label-stratified deterministic half split."""
-    groups: dict[int, list[dict]] = {0: [], 1: []}
+    """Select the held-out rows from a fixed manifest."""
+    selected_ids = [
+        line.strip()
+        for line in ROW_IDS.read_text().splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    rows_by_id: dict[str, list[dict]] = {}
     for row in rows:
-        groups[label_for_row(row)].append(row)
-
+        rid = row_key(row)
+        rows_by_id.setdefault(rid, []).append(row)
+    missing = [rid for rid in selected_ids if rid not in rows_by_id]
+    if missing:
+        raise KeyError("input artifact is missing test row ids: " + ", ".join(missing[:5]))
     selected = []
-    for label_rows in groups.values():
-        ordered = sorted(label_rows, key=split_key)
-        selected.extend(row for i, row in enumerate(ordered) if i % 2 == 1)
-    return sorted(selected, key=split_key)
+    for rid in selected_ids:
+        selected.extend(rows_by_id[rid])
+    return selected
 
 
 def all_method_fields(rows: list[dict]) -> dict[str, str]:
@@ -113,6 +122,17 @@ def brier(labels: list[int], scores: list[float]) -> float:
     return sum((label - score) ** 2 for label, score in zip(labels, scores)) / len(labels)
 
 
+def log_loss(labels: list[int], scores: list[float]) -> float:
+    if not labels:
+        return math.nan
+    eps = 1e-6
+    clipped = [min(1.0 - eps, max(eps, score)) for score in scores]
+    return -sum(
+        label * math.log(score) + (1 - label) * math.log(1.0 - score)
+        for label, score in zip(labels, clipped)
+    ) / len(labels)
+
+
 def auc(labels: list[int], scores: list[float]) -> float:
     positives = [s for y, s in zip(labels, scores) if y == 1]
     negatives = [s for y, s in zip(labels, scores) if y == 0]
@@ -141,6 +161,15 @@ def distinct_delta(scores: list[float], eps: float) -> float:
     return count / total
 
 
+def top_half_error(labels: list[int], scores: list[float]) -> float:
+    if not labels:
+        return math.nan
+    ranked = sorted(zip(scores, labels), reverse=True)
+    cutoff = max(1, len(ranked) // 2)
+    chosen = ranked[:cutoff]
+    return sum(1 - label for _, label in chosen) / len(chosen)
+
+
 def score_rows(rows: list[dict], methods: dict[str, str]) -> dict[str, dict]:
     labels_by_id = {id(row): label_for_row(row) for row in rows}
     results = {}
@@ -155,7 +184,9 @@ def score_rows(rows: list[dict], methods: dict[str, str]) -> dict[str, dict]:
         results[method] = {
             "ece": ece(y, scores),
             "brier": brier(y, scores),
+            "log_loss": log_loss(y, scores),
             "auc": auc(y, scores),
+            "top_half_error": top_half_error(y, scores),
             "delta0": distinct_delta(scores, 0.0),
             "delta001": distinct_delta(scores, 0.001),
             "accuracy": sum(y) / len(y) if y else None,
@@ -175,6 +206,7 @@ def main() -> None:
     scores = {
         "experiments": {
             EXPERIMENT: {
+                "slice": "test",
                 "results": score_rows(rows, selected_method_fields(rows, Path(args.train_scores))),
             }
         }

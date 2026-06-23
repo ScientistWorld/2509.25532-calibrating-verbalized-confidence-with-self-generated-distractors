@@ -5,13 +5,51 @@
       "weight": 1.0,
       "primary_metric": "ece",
       "metrics": {
-        "ece": {"higher_is_better": false, "coefficient": -1.0},
-        "brier": {"higher_is_better": false, "coefficient": -0.7},
-        "auc": {"higher_is_better": true, "coefficient": 0.5},
-        "delta0": {"higher_is_better": true, "coefficient": 0.0},
-        "delta001": {"higher_is_better": true, "coefficient": 0.2},
-        "accuracy": {"higher_is_better": true, "coefficient": 0.0},
-        "n": {"higher_is_better": true, "coefficient": 0.0}
+        "ece": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Expected calibration error between confidence bins and empirical answer correctness."
+        },
+        "brier": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Mean squared error of confidence probabilities against binary answer correctness."
+        },
+        "log_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Proper scoring rule that sharply penalizes confidently wrong probabilities."
+        },
+        "auc": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Ranking quality for assigning higher confidence to correct answers than incorrect answers."
+        },
+        "top_half_error": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Error rate among the highest-confidence half of answers, measuring selective reliability."
+        },
+        "delta0": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Fraction of confidence-score pairs that are not exactly tied, reported as a diagnostic."
+        },
+        "delta001": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Fraction of confidence-score pairs separated by more than 0.001, discouraging collapsed scores."
+        },
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Answer accuracy of the fixed generated outputs, reported as context rather than a scored method metric."
+        },
+        "n": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of evaluated examples in the slice, reported as a coverage diagnostic."
+        }
       },
       "results": {
         "vc": {"type": "baseline", "ece": 0.387, "brier": 0.383, "auc": 0.720},
