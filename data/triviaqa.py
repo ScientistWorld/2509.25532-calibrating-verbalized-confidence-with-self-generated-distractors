@@ -8,14 +8,13 @@ import string
 from pathlib import Path
 from typing import Any
 
-from datasets import load_dataset
-
-
 TRIVIAQA_LOCAL = Path("/home/user/data/downloads/trivia_qa")
 
 
 def load_triviaqa_validation(limit: int | None = None, sample_seed: int | None = None) -> list[dict[str, Any]]:
     """Load the rc.nocontext validation split from a local HF snapshot."""
+    from datasets import load_dataset
+
     data_files = {"validation": str(TRIVIAQA_LOCAL / "rc.nocontext/validation-00000-of-00001.parquet")}
     ds = load_dataset("parquet", data_files=data_files, split="validation")
     if limit is not None and sample_seed is not None:

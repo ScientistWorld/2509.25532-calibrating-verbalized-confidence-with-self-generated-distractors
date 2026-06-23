@@ -7,6 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
+from data.triviaqa import is_correct
 from metrics import auc, brier, distinct_delta, ece
 
 
@@ -31,13 +32,12 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def score_rows(rows: list[dict]) -> dict:
-    labels = [int(row["correct"]) for row in rows]
     results = {}
     for method, field in METHOD_FIELDS.items():
         available = [row for row in rows if field in row and row[field] is not None]
         if not available:
             continue
-        y = [int(row["correct"]) for row in available]
+        y = [label_for_row(row) for row in available]
         scores = [min(1.0, max(0.0, float(row[field]))) for row in available]
         results[method] = {
             "ece": ece(y, scores),
@@ -49,6 +49,17 @@ def score_rows(rows: list[dict]) -> dict:
             "n": len(y),
         }
     return results
+
+
+def label_for_row(row: dict) -> int:
+    """Compute correctness from the artifact's answer and gold aliases.
+
+    The evaluator deliberately ignores any method-supplied `correct` field so a
+    future method cannot improve scores by writing its own labels.
+    """
+    if "main_answer" not in row or "aliases" not in row:
+        raise KeyError("evaluation rows must include main_answer and aliases")
+    return int(is_correct(str(row["main_answer"]), list(row["aliases"])))
 
 
 def filter_methods(results: dict, names: list[str]) -> dict:

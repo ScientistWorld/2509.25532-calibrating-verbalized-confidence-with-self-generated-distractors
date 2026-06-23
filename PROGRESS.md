@@ -2,6 +2,8 @@
 
 ## What Works
 
+- A continuing-agent audit on 2026-06-23 verified the saved reproduction and restored `core_claim` from the reset `method_runs` baseline.
+- The continuing audit also hardened the gym: `eval/` now recomputes answer correctness from `main_answer` and TriviaQA aliases instead of trusting method-supplied labels, and `scripts/method.sh` defaults to the 1000-example benchmark size.
 - Read the DINCO paper and extracted the short-form QA method, metrics, and reported TriviaQA reference numbers.
 - Implemented the paper's DINCO computation for short-form QA in `method/dinco_shortform.py`: main answer generation, verbalized P(True), beam distractors, NLI-based duplicate/contradiction weighting, normalized verbalized confidence, self-consistency, and final DINCO averaging.
 - Implemented method-independent data loading and correctness checks in `data/triviaqa.py`.

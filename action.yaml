@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Verified the 1000-example TriviaQA Qwen3-1.7B DINCO reproduction and packaged reusable evaluation; validation passes."
+notes: "Continuing audit restored core_claim; hardened label recomputation and reran standalone evaluation plus validate.py --compare successfully."

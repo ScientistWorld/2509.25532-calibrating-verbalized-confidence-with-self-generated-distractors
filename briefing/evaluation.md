@@ -26,4 +26,4 @@ Evaluation reads a JSONL artifact containing one row per question. Each row must
 scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl
 ```
 
-The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. For the first submitted job, the run script evaluates a fixed prefix of the validation split to keep the smoke test within budget; larger runs use the same preprocessing and metric code.
+The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. Runs use a deterministic random sample controlled by `DINCO_SAMPLE_SEED`, with larger runs using the same preprocessing and metric code.

@@ -8,7 +8,7 @@ The semantic comparison model must remain a natural-language inference model of 
 
 ## Data
 
-Use the provided TriviaQA `rc.nocontext` validation split artifact and the same fixed prefix size for comparable small-budget scores. Do not add external labeled QA data, use the TriviaQA training labels for calibration, or tune directly on the evaluated validation examples.
+Use the provided TriviaQA `rc.nocontext` validation split artifact and the same deterministic sampling seed for comparable small-budget scores. Do not add external labeled QA data, use the TriviaQA training labels for calibration, or tune directly on the evaluated validation examples.
 
 ## Evaluation
 

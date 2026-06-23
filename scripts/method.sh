@@ -10,7 +10,7 @@ set -e
 
 cd /home/user
 
-LIMIT="${DINCO_LIMIT:-100}"
+LIMIT="${DINCO_LIMIT:-1000}"
 SAMPLE_SEED="${DINCO_SAMPLE_SEED:-13}"
 mkdir -p checkpoints/dinco
 ARGS=(
