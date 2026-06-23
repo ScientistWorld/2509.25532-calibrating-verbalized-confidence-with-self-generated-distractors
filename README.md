@@ -191,7 +191,7 @@ The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. For 
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.
