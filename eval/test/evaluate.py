@@ -19,6 +19,7 @@ from data.triviaqa import is_correct  # noqa: E402
 
 EXPERIMENT = "triviaqa_qwen3_1_7b_shortform"
 ROW_IDS = Path(__file__).with_name("row_ids.txt")
+REFERENCE = ROOT / "scoring" / "reference.json"
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -81,11 +82,14 @@ def train_score_methods(path: Path) -> list[str] | None:
     return sorted(scores["experiments"][EXPERIMENT]["results"].keys())
 
 
+def reference_methods(path: Path = REFERENCE) -> list[str]:
+    reference = json.loads(path.read_text())
+    return sorted(reference["experiments"][EXPERIMENT]["results"].keys())
+
+
 def selected_method_fields(rows: list[dict], train_scores: Path) -> dict[str, str]:
     fields = all_method_fields(rows)
-    methods = train_score_methods(train_scores)
-    if methods is None:
-        return fields
+    methods = train_score_methods(train_scores) or reference_methods()
     missing = [method for method in methods if method not in fields]
     if missing:
         raise KeyError(

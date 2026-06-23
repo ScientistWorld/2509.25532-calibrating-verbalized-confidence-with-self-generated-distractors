@@ -19,6 +19,7 @@ from data.triviaqa import is_correct  # noqa: E402
 
 EXPERIMENT = "triviaqa_qwen3_1_7b_shortform"
 ROW_IDS = Path(__file__).with_name("row_ids.txt")
+REFERENCE = ROOT / "scoring" / "reference.json"
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -64,14 +65,25 @@ def select_train_rows(rows: list[dict]) -> list[dict]:
     return selected
 
 
-def method_fields(rows: list[dict]) -> dict[str, str]:
-    fields = {
+def reference_methods(path: Path = REFERENCE) -> list[str]:
+    reference = json.loads(path.read_text())
+    return sorted(reference["experiments"][EXPERIMENT]["results"].keys())
+
+
+def method_fields(rows: list[dict], methods: list[str]) -> dict[str, str]:
+    discovered = {
         key[:-len("_confidence")]: key
         for row in rows
         for key, value in row.items()
         if key.endswith("_confidence") and value is not None
     }
-    return dict(sorted(fields.items()))
+    missing = [method for method in methods if method not in discovered]
+    if missing:
+        raise KeyError(
+            "input artifact is missing confidence fields for reference methods: "
+            + ", ".join(missing)
+        )
+    return {method: discovered[method] for method in methods}
 
 
 def ece(labels: list[int], scores: list[float], bins: int = 10) -> float:
@@ -185,7 +197,7 @@ def main() -> None:
         "experiments": {
             EXPERIMENT: {
                 "slice": "train",
-                "results": score_rows(rows, method_fields(rows)),
+                "results": score_rows(rows, method_fields(rows, reference_methods())),
             }
         }
     }
