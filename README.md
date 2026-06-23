@@ -179,4 +179,4 @@ The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. For 
 **Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
