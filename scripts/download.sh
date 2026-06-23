@@ -17,7 +17,9 @@
 
 set -euo pipefail
 
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
 
 mkdir -p data/downloads/trivia_qa/rc.nocontext data/downloads/models
 
@@ -27,27 +29,20 @@ if [ ! -e data/downloads/trivia_qa/rc.nocontext/validation-00000-of-00001.parque
 fi
 
 if [ ! -e data/downloads/models/Qwen3-1.7B/config.json ] || \
+   [ ! -e data/downloads/models/Qwen3-1.7B/tokenizer_config.json ] || \
+   [ ! -e data/downloads/models/Qwen3-1.7B/tokenizer.json ] || \
    [ ! -e data/downloads/models/Qwen3-1.7B/model.safetensors.index.json ] || \
    [ ! -e data/downloads/models/Qwen3-1.7B/model-00001-of-00002.safetensors ] || \
    [ ! -e data/downloads/models/Qwen3-1.7B/model-00002-of-00002.safetensors ]; then
-  python - <<'PY'
-from huggingface_hub import snapshot_download
-snapshot_download(
-    "Qwen/Qwen3-1.7B",
-    local_dir="/home/user/data/downloads/models/Qwen3-1.7B",
-    local_dir_use_symlinks=False,
-)
-PY
+  huggingface-cli download Qwen/Qwen3-1.7B \
+    --local-dir data/downloads/models/Qwen3-1.7B
 fi
 
 if [ ! -e data/downloads/models/DeBERTa-v3-base-mnli-fever-anli/config.json ] || \
+   [ ! -e data/downloads/models/DeBERTa-v3-base-mnli-fever-anli/tokenizer_config.json ] || \
+   [ ! -e data/downloads/models/DeBERTa-v3-base-mnli-fever-anli/tokenizer.json ] || \
+   [ ! -e data/downloads/models/DeBERTa-v3-base-mnli-fever-anli/spm.model ] || \
    [ ! -e data/downloads/models/DeBERTa-v3-base-mnli-fever-anli/model.safetensors ]; then
-  python - <<'PY'
-from huggingface_hub import snapshot_download
-snapshot_download(
-    "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
-    local_dir="/home/user/data/downloads/models/DeBERTa-v3-base-mnli-fever-anli",
-    local_dir_use_symlinks=False,
-)
-PY
+  huggingface-cli download MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli \
+    --local-dir data/downloads/models/DeBERTa-v3-base-mnli-fever-anli
 fi

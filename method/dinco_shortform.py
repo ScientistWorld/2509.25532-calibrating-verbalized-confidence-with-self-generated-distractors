@@ -14,7 +14,8 @@ from transformers import AutoModelForCausalLM, AutoModelForSequenceClassificatio
 
 import sys
 
-sys.path.append("/home/user")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT))
 from data.triviaqa import answer_claim, is_correct, load_triviaqa_validation  # noqa: E402
 
 
@@ -298,9 +299,12 @@ def run(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model-path", default="/home/user/data/downloads/models/Qwen3-1.7B")
-    parser.add_argument("--nli-model-path", default="/home/user/data/downloads/models/DeBERTa-v3-base-mnli-fever-anli")
-    parser.add_argument("--output", default="/home/user/checkpoints/dinco/triviaqa_outputs.jsonl")
+    parser.add_argument("--model-path", default=str(REPO_ROOT / "data/downloads/models/Qwen3-1.7B"))
+    parser.add_argument(
+        "--nli-model-path",
+        default=str(REPO_ROOT / "data/downloads/models/DeBERTa-v3-base-mnli-fever-anli"),
+    )
+    parser.add_argument("--output", default=str(REPO_ROOT / "checkpoints/dinco/triviaqa_outputs.jsonl"))
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--distractors", type=int, default=5)
     parser.add_argument("--sc-samples", type=int, default=5)

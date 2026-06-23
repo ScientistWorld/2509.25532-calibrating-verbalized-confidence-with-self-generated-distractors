@@ -15,7 +15,9 @@
 
 set -e
 
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
 
 if [ ! -e checkpoints/dinco/triviaqa_outputs.jsonl ]; then
   echo "Run scripts/method.sh first; baselines are scored from the same artifact."

@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Manifest train/test split; 36 train metric values, 36 test metric values across 4 reference-declared confidence methods; train/test gaps are modest and non-identical (e.g. dinco ECE 0.1789 vs 0.2080, nvc ECE 0.1338 vs 0.1673); no nulls or saturation caveats."
+notes: "Packaged downloads with executable public fetches and repo-relative paths for fresh-clone reproduction."

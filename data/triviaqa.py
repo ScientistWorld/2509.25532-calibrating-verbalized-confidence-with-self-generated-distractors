@@ -8,7 +8,7 @@ import string
 from pathlib import Path
 from typing import Any
 
-TRIVIAQA_LOCAL = Path("/home/user/data/downloads/trivia_qa")
+TRIVIAQA_LOCAL = Path(__file__).resolve().parent / "downloads" / "trivia_qa"
 
 
 def load_triviaqa_validation(limit: int | None = None, sample_seed: int | None = None) -> list[dict[str, Any]]:
