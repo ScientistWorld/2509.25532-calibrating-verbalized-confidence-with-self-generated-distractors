@@ -12,4 +12,4 @@ The paper studies confidence estimation for generated answers, focusing on cases
 ## Key Results
 
 - On TriviaQA with Qwen3-1.7B, the paper reports substantially lower ECE for DINCO than raw verbalized confidence.
-- The NLI-weighted normalized confidence improves over the no-NLI ablation, supporting the role of semantic duplicate and contradiction filtering.
+- The NLI-weighted ablation is a secondary claim in the paper; this workspace documents it as not reproduced in the current Qwen3-1.7B run.

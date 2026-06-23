@@ -10,13 +10,13 @@ Brier score is the mean squared error between confidence and the binary correctn
 
 AUROC measures whether confidence ranks correct answers above incorrect answers. Higher is better.
 
-The evaluator also reports a saturation diagnostic: the absolute difference between the fraction of examples with confidence at least `0.9` and the accuracy of those examples. Lower is better. This is included to expose pathological overconfident behavior.
+The evaluator also reports the paper's saturation diagnostics `delta0` and `delta001`: the proportion of example pairs whose confidence scores differ by more than `0` or `0.001`. Higher values indicate less saturation and more usable confidence granularity.
 
 ## Baselines and Targets
 
-The main comparison group is short-form TriviaQA with Qwen3-1.7B. The paper reports raw verbalized confidence, self-consistency, normalized verbalized confidence, and the combined confidence score. The headline target is lower calibration error and Brier score than raw verbalized confidence while improving AUROC.
+The main comparison group is short-form TriviaQA with Qwen3-1.7B. The paper reports raw verbalized confidence, self-consistency, normalized verbalized confidence, and the combined confidence score. The headline target is lower calibration error and Brier score than raw verbalized confidence and self-consistency while improving AUROC.
 
-The second comparison group is an ablation of the semantic weighting used while estimating confidence from alternative answers. This checks that the confidence improvement depends on semantic filtering rather than only on adding more generated alternatives.
+The semantic-weighting ablation is a secondary paper claim. It is documented in `PROGRESS.md` as not reproduced in the current run and is not an active scoring target.
 
 ## Evaluation Protocol
 
