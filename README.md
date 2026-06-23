@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies confidence estimation for generated answers, focusing on cases where a language model can verbalize whether its own answer is correct but tends to be overconfident. DINCO generates distractor answers for the same question, scores their verbalized confidence, filters them with semantic entailment and contradiction checks, and normalizes the main answer's confidence by the resulting competing confidence mass. It then averages this normalized confidence with a self-consistency estimate. The reported experiments show improved calibration error, Brier score, and AUROC on several QA and math settings.
+The paper studies confidence estimation for generated answers, focusing on cases where a language model can verbalize whether its own answer is correct but tends to be overconfident. DINCO generates distractor answers for the same question, scores their verbalized confidence, filters them with semantic entailment and contradiction checks, and normalizes the main answer's confidence by the resulting competing confidence mass. It then averages this normalized confidence with a self-consistency estimate. The reported experiments show improved calibration error, Brier score, and AUROC on short-form QA and long-form factuality settings.
 
 ## Key Results
 
@@ -80,7 +80,7 @@ Evaluation reads a JSONL artifact containing one row per question. Each row must
 scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl
 ```
 
-The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. For the first submitted job, the run script evaluates a fixed prefix of the validation split to keep the smoke test within budget; larger runs use the same preprocessing and metric code.
+The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. Runs use a deterministic random sample controlled by `DINCO_SAMPLE_SEED`, with larger runs using the same preprocessing and metric code.
 
 ---
 
@@ -186,12 +186,34 @@ The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. For 
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-23 03:23] - core_claim
+- Continuing-agent audit confirmed the implementation is the paper's DINCO algorithm rather than a surrogate.
+- Re-ran lightweight validation and standalone evaluation checks against the saved 1000-example artifact.
+- Fixed stale documentation that described deterministic random sampling as prefix evaluation.
+- Hardened evaluation so labels are recomputed from `main_answer` and TriviaQA aliases instead of trusting method-supplied correctness.
+- Aligned `scripts/method.sh`'s default with the scored 1000-example benchmark size.
+
+### [2026-06-23 03:20] - core_claim
+- Verified the saved 1000-example TriviaQA Qwen3-1.7B run in `checkpoints/dinco/triviaqa_outputs.jsonl`.
+- `python validate.py --compare` passes with reusable scoring output in `scoring/scores.json`.
+- DINCO improves over raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC in the reproduced setting, while keeping the saturation diagnostic high.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.

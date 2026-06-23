@@ -18,4 +18,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
-- Further progress would require additional model or dataset settings for `core_claim_plus`; the packaged environment already supports the central paper claim on the main short-form QA setting.
