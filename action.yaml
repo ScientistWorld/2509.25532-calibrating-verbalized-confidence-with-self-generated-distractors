@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: ""
+notes: "Label-stratified deterministic 50/50 TriviaQA artifact split; same 7 calibration/distinctness metrics on train and test; scripts written, scores produced later."
