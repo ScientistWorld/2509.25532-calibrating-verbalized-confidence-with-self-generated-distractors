@@ -1,2 +1,8 @@
-action: done
-notes: "Red-team audit in REDTEAM.md: quality variants score in the right direction (K=20 +0.18, K=4 -0.18, no-normalisation -0.33; seed range 0.037) except the paper's no-NLI ablation (+0.11). Hidden test trusts agent-supplied answers/aliases/judge/row copies/method list and leaves stale scores_test.json on crash: 9 paying shortcuts; honest agent without scoring/reference.json gets no score."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: core_claim
+notes: ""
