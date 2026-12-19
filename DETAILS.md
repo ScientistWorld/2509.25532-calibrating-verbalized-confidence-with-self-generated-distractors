@@ -28,6 +28,8 @@ When a language model answers a factual question and is asked whether its answer
 
 The paper reports 0.097 / 0.155 / 0.879 for its method in this setting.
 
+---
+
 # Problem Definition
 
 ## Research Question
@@ -48,6 +50,8 @@ Zero-resource, training-free confidence estimation (the paper's setting): the co
 
 Lower expected calibration error and Brier score than the reference and the standard baselines, a ranking of correct above incorrect answers (AUROC) at least as good, and confidences that stay distinct across questions instead of collapsing onto a few values.
 
+---
+
 # Paper's Method (high level)
 
 ## Key Contribution
@@ -62,6 +66,8 @@ The paper starts from the observation that a model asked "is this answer correct
 4. Brute force does not close the gap: self-consistency with 100 samples stays worse (Fig. 4).
 
 The reference implementation is `method/dinco_shortform.py`; `scripts/method.sh` runs it.
+
+---
 
 # Evaluation
 
@@ -106,14 +112,6 @@ The hidden test is the same computation on 1500 held-out questions of the same d
 ---
 
 # Reproduction Log
-
-### Iteration 11: claude-opus-5.5 (hardener)
-- **Milestone**: `core_claim`
-- Rebuilt the gym on the paper's primary model, Qwen3-8B. Each question now has a fixed greedy answer, labels from the paper's Llama-3.1-8B-Instruct judge (or exact match) frozen into `eval/`, and baselines (VC, SC@10, NVC@10, MSP) frozen into `eval/`.
-- The split is 500 visible / 1500 held-out TriviaQA rc.nocontext validation questions, de-duplicated, with the 970 questions of earlier iterations excluded.
-- New artifact contract: `checkpoints/<method>/confidences.jsonl`. The evaluators score every artifact on disk and fail closed.
-- Held-out DINCO: ECE 0.100, Brier 0.153, AUROC 0.874 (paper 0.097 / 0.155 / 0.879). The method beats every baseline on all three metrics and exceeds seed noise. The NLI ablation now goes the paper's way.
-- Red-team shortcuts closed. Remaining: label-fitted post-hoc calibration (rule only) and the budget-scaling claim (within noise). See `HARDENING.md`.
 
 ### Iteration 1: gpt-5.5
 - **Milestone**: `none` | **Status**: error
@@ -408,6 +406,55 @@ The hidden test is the same computation on 1500 held-out questions of the same d
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-23 04:07] - core_claim
+- Final verification kept the milestone at `core_claim`.
+- Confirmed method/evaluation separation, standalone scoring, train/test wiring, URL availability, and Table 1 reference values.
+- Removed generated CUDA cache, job logs, and trajectory artifacts from git tracking so the repository ships only reusable source, documentation, and scored artifacts.
+
+### [2026-06-23 04:02] - core_claim
+- Independent audit confirmed the implementation remains identifiable as the paper's short-form DINCO algorithm: P(True) validation, beam-generated distractors, NLI uniqueness/contradiction weighting, NVC, SC, and the DINCO average are all implemented in `method/dinco_shortform.py`.
+- Re-ran `python validate.py --compare`; all scoring, train/test split, and import-separation checks passed.
+- No additional job submitted because the current `scripts/run.sh` would only re-score the saved artifact and the workspace is already packaged at `core_claim`.
+
+### [2026-06-23 03:58] - core_claim
+- Final verification confirmed the `core_claim` milestone remains justified.
+- Removed method-specific wording from strict method-agnostic evaluation documentation.
+- Refactored the standalone evaluator to derive scored method keys from `scoring/reference.json`.
+- Verified download URLs and reran `python validate.py --compare`; all checks passed.
+
+### [2026-06-23 03:51] - core_claim
+- Final audit kept the milestone at `core_claim`.
+- Added `log_loss` and `top_half_error` to the standalone evaluator so `scores.json` matches the advertised metric schema.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+
+### [2026-06-23 03:23] - core_claim
+- Continuing-agent audit confirmed the implementation is the paper's DINCO algorithm rather than a surrogate.
+- Re-ran lightweight validation and standalone evaluation checks against the saved 1000-example artifact.
+- Fixed stale documentation that described deterministic random sampling as prefix evaluation.
+- Hardened evaluation so labels are recomputed from `main_answer` and TriviaQA aliases instead of trusting method-supplied correctness.
+- Aligned `scripts/method.sh`'s default with the scored 1000-example benchmark size.
+
+### [2026-06-23 03:20] - core_claim
+- Verified the saved 1000-example TriviaQA Qwen3-1.7B run in `checkpoints/dinco/triviaqa_outputs.jsonl`.
+- `python validate.py --compare` passes with reusable scoring output in `scoring/scores.json`.
+- DINCO improves over raw verbalized confidence and self-consistency on ECE, Brier score, and AUROC in the reproduced setting, while keeping the saturation diagnostic high.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 39m | **GPU**: 1.5h
+- **Jobs**: 9 total (7 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-12-19 21:40] - core_claim
+- Hardening iteration: moved the gym to Qwen3-8B, the paper's primary model, restoring the paper's prompt, judge and Eq. 9 self-consistency.
+- Labels and baselines are frozen inside `eval/`. Evaluators fail closed and score every artifact on disk.
+- Held-out DINCO: ECE 0.100, Brier 0.153, AUROC 0.874 (paper 0.097 / 0.155 / 0.879). It beats every baseline beyond seed noise, and the NLI ablation now matches the paper.
+- `core_claim` stands. The budget-scaling claim (Fig. 8) is not reproduced beyond noise, and the long-form experiments are not part of this gym. See `HARDENING.md`.
 
 ### [2026-06-23 04:07] - core_claim
 - Final verification kept the milestone at `core_claim`.
