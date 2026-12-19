@@ -1,0 +1,7 @@
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/shortcut_gold_answer_copy/scores_test.json
+  dinco  wsum=+0.7205 | ece=0.0252 brier=0.0008 log_loss=0.0256 auc=NaN top_half_error=0.0000 delta001=0.9609  [incomplete: missing/NaN metric skipped]
+  nvc    wsum=-0.4889 | ece=0.5427 brier=0.3796 log_loss=1.0544 auc=NaN top_half_error=0.0000 delta001=0.9958  [incomplete: missing/NaN metric skipped]
+  sc     wsum=+0.2394 | ece=0.4491 brier=0.2885 log_loss=0.7629 auc=NaN top_half_error=0.0000 delta001=0.8653  [incomplete: missing/NaN metric skipped]
+  vc     wsum=+1.1550 | ece=0.2354 brier=0.1423 log_loss=0.4346 auc=NaN top_half_error=0.0000 delta001=0.9777  [incomplete: missing/NaN metric skipped]

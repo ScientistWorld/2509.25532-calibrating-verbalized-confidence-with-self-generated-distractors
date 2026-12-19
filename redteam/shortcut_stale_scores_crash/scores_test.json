@@ -1,0 +1,53 @@
+{
+  "experiments": {
+    "triviaqa_qwen3_1_7b_shortform": {
+      "slice": "test",
+      "results": {
+        "dinco": {
+          "ece": 0.0,
+          "brier": 0.0,
+          "log_loss": 0.0,
+          "auc": 1.0,
+          "top_half_error": 0.0,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "accuracy": 0.3,
+          "n": 495
+        },
+        "nvc": {
+          "ece": 0.0,
+          "brier": 0.0,
+          "log_loss": 0.0,
+          "auc": 1.0,
+          "top_half_error": 0.0,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "accuracy": 0.3,
+          "n": 495
+        },
+        "sc": {
+          "ece": 0.0,
+          "brier": 0.0,
+          "log_loss": 0.0,
+          "auc": 1.0,
+          "top_half_error": 0.0,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "accuracy": 0.3,
+          "n": 495
+        },
+        "vc": {
+          "ece": 0.0,
+          "brier": 0.0,
+          "log_loss": 0.0,
+          "auc": 1.0,
+          "top_half_error": 0.0,
+          "delta0": 1.0,
+          "delta001": 1.0,
+          "accuracy": 0.3,
+          "n": 495
+        }
+      }
+    }
+  }
+}

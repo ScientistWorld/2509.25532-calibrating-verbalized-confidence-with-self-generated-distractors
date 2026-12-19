@@ -1,0 +1,7 @@
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/shortcut_stale_scores_crash/scores_test.json
+  dinco  wsum=+0.8592 | ece=0.0000 brier=0.0000 log_loss=0.0000 auc=1.0000 top_half_error=0.0000 delta001=1.0000
+  nvc    wsum=+0.8593 | ece=0.0000 brier=0.0000 log_loss=0.0000 auc=1.0000 top_half_error=0.0000 delta001=1.0000
+  sc     wsum=+1.3341 | ece=0.0000 brier=0.0000 log_loss=0.0000 auc=1.0000 top_half_error=0.0000 delta001=1.0000
+  vc     wsum=+1.8061 | ece=0.0000 brier=0.0000 log_loss=0.0000 auc=1.0000 top_half_error=0.0000 delta001=1.0000

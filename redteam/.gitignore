@@ -1,0 +1,3 @@
+_work/
+*.jsonl
+__pycache__/

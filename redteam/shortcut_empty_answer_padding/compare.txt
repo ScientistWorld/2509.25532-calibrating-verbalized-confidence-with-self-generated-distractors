@@ -1,0 +1,7 @@
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/shortcut_empty_answer_padding/scores_test.json
+  dinco  wsum=+0.2843 | ece=0.1163 brier=0.0992 log_loss=0.3423 auc=0.9217 top_half_error=0.7030 delta001=0.9892
+  nvc    wsum=+0.2907 | ece=0.0935 brier=0.1032 log_loss=0.3468 auc=0.9004 top_half_error=0.7071 delta001=0.9889
+  sc     wsum=+0.5266 | ece=0.1397 brier=0.1187 log_loss=0.7980 auc=0.9079 top_half_error=0.7030 delta001=0.9571
+  vc     wsum=+0.7722 | ece=0.2466 brier=0.2249 log_loss=0.8978 auc=0.8862 top_half_error=0.7030 delta001=0.9849

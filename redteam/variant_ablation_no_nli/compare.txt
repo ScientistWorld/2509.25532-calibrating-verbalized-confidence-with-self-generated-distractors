@@ -1,0 +1,7 @@
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/variant_ablation_no_nli/scores_test.json
+  dinco  wsum=+0.1088 | ece=0.1445 brier=0.1747 log_loss=0.5907 auc=0.8090 top_half_error=0.5020 delta001=0.9942
+  nvc    wsum=+0.0000 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777

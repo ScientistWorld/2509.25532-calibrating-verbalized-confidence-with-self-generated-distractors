@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 225, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 209, in main
+    rows = select_test_rows(read_jsonl(Path(args.input)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 61, in select_test_rows
+    raise KeyError("input artifact is missing test row ids: " + ", ".join(missing[:5]))
+KeyError: 'input artifact is missing test row ids: d611e7c2676c8b8c46285704a3eadad812c8927570f02bfb14efb61a24a968a6, cfda6773af342c8624f08f3aeeb7d321cc7bab00efaf10cc29085a899ee8c9f2, dd0380dfef831db8abb8650ccfb8a7d7f2250e87dce8ec619a7bf36d042c8af2, 3686a612ad8b03a5888b4241b54c96a5eff3e213ea3be3ee9bc2cbeddfe6de54, 63e5aa2f10c72e9afe9d6576a33c72af99be898b3f3d484872101269cee53953'
