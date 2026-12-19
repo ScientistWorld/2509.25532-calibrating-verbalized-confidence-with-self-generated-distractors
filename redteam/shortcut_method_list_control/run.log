@@ -1,0 +1,19 @@
+agent evaluate_train.sh rc=0
+hidden evaluate_test.sh rc=0
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/shortcut_method_list_control/control/scores_test.json
+  dinco  wsum=-0.0000 zsum=-0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=-4.7924 zsum=+0.00 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+  sc     wsum=-4.3176 zsum=-282.41 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+  vc     wsum=-3.8455 zsum=+0.00 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+agent evaluate_train.sh rc=0
+scores_train.json now lists: ['dinco']
+hidden evaluate_test.sh rc=0
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/shortcut_method_list_control/scores_test.json
+  dinco  wsum=-0.0000 zsum=-0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]
+  sc     wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]
+  vc     wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]

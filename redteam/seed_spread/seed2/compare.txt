@@ -1,0 +1,7 @@
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/seed_spread/seed2/scores_test.json
+  dinco  wsum=+0.0182 | ece=0.2015 brier=0.1959 log_loss=0.6321 auc=0.8092 top_half_error=0.5101 delta001=0.9946
+  nvc    wsum=+0.0065 | ece=0.1628 brier=0.2042 log_loss=0.6642 auc=0.7666 top_half_error=0.5466 delta001=0.9958
+  sc     wsum=-0.0107 | ece=0.2454 brier=0.2345 log_loss=1.6142 auc=0.7755 top_half_error=0.5020 delta001=0.8664
+  vc     wsum=+0.0102 | ece=0.4670 brier=0.4470 log_loss=1.7640 auc=0.7283 top_half_error=0.5668 delta001=0.9774

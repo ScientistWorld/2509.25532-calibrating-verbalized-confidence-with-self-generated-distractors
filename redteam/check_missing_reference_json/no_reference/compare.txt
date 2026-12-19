@@ -1,0 +1,7 @@
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/check_missing_reference_json/no_reference/scores_test.json  (no readable scores)
+  dinco  wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]
+  sc     wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]
+  vc     wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]

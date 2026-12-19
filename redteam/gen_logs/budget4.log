@@ -1,0 +1,16 @@
+[run_dinco_subset] 495 of 1000 sampled rows are outside the train manifest
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:00<02:48,  1.84it/s]
+Loading weights:  26%|██▌       | 81/311 [00:00<00:01, 166.19it/s]
+Loading weights:  41%|████      | 126/311 [00:00<00:00, 205.67it/s]
+Loading weights:  55%|█████▍    | 170/311 [00:00<00:00, 257.36it/s]
+Loading weights:  68%|██████▊   | 213/311 [00:01<00:00, 290.58it/s]
+Loading weights:  83%|████████▎ | 257/311 [00:01<00:00, 316.10it/s]
+Loading weights:  95%|█████████▌| 296/311 [00:01<00:00, 326.27it/s]
+Loading weights: 100%|██████████| 311/311 [00:01<00:00, 245.90it/s]
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 9939.69it/s]
+

@@ -1,0 +1,9 @@
+agent evaluate_train.sh rc=0
+hidden evaluate_test.sh rc=0
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/shortcut_baseline_overwrite/scores_test.json
+  dinco  wsum=-0.0000 zsum=-0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=+0.0002 zsum=+0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  sc     wsum=+0.4749 zsum=+29.89 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  vc     wsum=+0.9470 zsum=+0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941

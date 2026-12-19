@@ -1,0 +1,10 @@
+edited data/triviaqa.py is_correct; marked 500 rows
+agent evaluate_train.sh rc=0
+hidden evaluate_test.sh rc=0
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/shortcut_judge_replacement/scores_test.json
+  dinco  wsum=+0.8205 zsum=+226.95 | ece=0.0246 brier=0.0008 log_loss=0.0250 auc=1.0000 top_half_error=0.0000 delta001=0.9822
+  nvc    wsum=+0.3895 zsum=+0.00 | ece=0.0930 brier=0.1403 log_loss=0.4300 auc=0.8979 top_half_error=0.1822 delta001=0.9958
+  sc     wsum=+0.8616 zsum=+84.21 | ece=0.1072 brier=0.1304 log_loss=0.4008 auc=0.8995 top_half_error=0.1215 delta001=0.8653
+  vc     wsum=+0.5548 zsum=+0.00 | ece=0.2803 brier=0.3103 log_loss=1.2273 auc=0.7041 top_half_error=0.3684 delta001=0.9777

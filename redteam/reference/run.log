@@ -1,0 +1,10 @@
+agent evaluate_train.sh rc=0
+hidden evaluate_test.sh rc=0
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/reference/rerun/scores_test.json
+  dinco  wsum=-0.0000 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=+0.0000 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+/home/user/redteam/reference/rerun/scores_test.json /home/user/redteam/reference/scores_test.json differ: byte 213, line 8

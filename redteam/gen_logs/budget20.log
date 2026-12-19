@@ -1,0 +1,24 @@
+[run_dinco_subset] 495 of 1000 sampled rows are outside the train manifest
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:00<03:55,  1.32it/s]
+Loading weights:  25%|██▌       | 79/311 [00:00<00:01, 119.42it/s]
+Loading weights:  37%|███▋      | 115/311 [00:01<00:01, 138.96it/s]
+Loading weights:  46%|████▌     | 143/311 [00:01<00:01, 147.73it/s]
+Loading weights:  54%|█████▍    | 169/311 [00:01<00:00, 168.13it/s]
+Loading weights:  62%|██████▏   | 194/311 [00:01<00:00, 148.56it/s]
+Loading weights:  69%|██████▉   | 214/311 [00:01<00:00, 125.29it/s]
+Loading weights:  74%|███████▍  | 231/311 [00:01<00:00, 117.32it/s]
+Loading weights:  79%|███████▉  | 246/311 [00:02<00:00, 105.09it/s]
+Loading weights:  83%|████████▎ | 259/311 [00:02<00:00, 87.68it/s] 
+Loading weights:  87%|████████▋ | 270/311 [00:02<00:00, 90.82it/s]
+Loading weights:  90%|█████████ | 281/311 [00:02<00:00, 68.20it/s]
+Loading weights:  97%|█████████▋| 302/311 [00:02<00:00, 90.63it/s]
+Loading weights: 100%|██████████| 311/311 [00:02<00:00, 104.85it/s]
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 36/202 [00:00<00:00, 299.68it/s]
+Loading weights:  33%|███▎      | 66/202 [00:00<00:00, 291.58it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 679.12it/s]
+

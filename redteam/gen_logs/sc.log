@@ -1,0 +1,99 @@
+[sc_resample] 495 rows, 0 already done, ks=[5, 100], seed=1
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:01<07:47,  1.51s/it]
+Loading weights:  16%|█▌        | 50/311 [00:01<00:06, 37.54it/s]
+Loading weights:  20%|█▉        | 61/311 [00:01<00:05, 43.03it/s]
+Loading weights:  23%|██▎       | 71/311 [00:02<00:04, 49.36it/s]
+Loading weights:  27%|██▋       | 83/311 [00:02<00:04, 55.59it/s]
+Loading weights:  30%|██▉       | 92/311 [00:02<00:03, 59.65it/s]
+Loading weights:  33%|███▎      | 103/311 [00:02<00:03, 67.52it/s]
+Loading weights:  37%|███▋      | 114/311 [00:02<00:03, 58.24it/s]
+Loading weights:  40%|████      | 125/311 [00:02<00:03, 52.59it/s]
+Loading weights:  44%|████▍     | 138/311 [00:03<00:02, 64.30it/s]
+Loading weights:  47%|████▋     | 147/311 [00:03<00:02, 63.19it/s]
+Loading weights:  51%|█████     | 158/311 [00:03<00:02, 55.08it/s]
+Loading weights:  55%|█████▍    | 171/311 [00:03<00:02, 57.89it/s]
+Loading weights:  59%|█████▊    | 182/311 [00:03<00:02, 58.13it/s]
+Loading weights:  64%|██████▍   | 199/311 [00:03<00:01, 74.97it/s]
+Loading weights:  68%|██████▊   | 210/311 [00:04<00:01, 74.93it/s]
+Loading weights:  70%|███████   | 219/311 [00:04<00:01, 75.58it/s]
+Loading weights:  74%|███████▎  | 229/311 [00:04<00:01, 80.79it/s]
+Loading weights:  77%|███████▋  | 238/311 [00:04<00:00, 77.07it/s]
+Loading weights:  82%|████████▏ | 255/311 [00:04<00:00, 82.03it/s]
+Loading weights:  85%|████████▍ | 264/311 [00:04<00:00, 82.39it/s]
+Loading weights:  88%|████████▊ | 273/311 [00:04<00:00, 69.15it/s]
+Loading weights:  90%|█████████ | 281/311 [00:05<00:00, 58.84it/s]
+Loading weights:  97%|█████████▋| 302/311 [00:05<00:00, 85.53it/s]
+Loading weights: 100%|██████████| 311/311 [00:05<00:00, 58.77it/s]
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights:  14%|█▍        | 28/202 [00:00<00:00, 181.33it/s]
+Loading weights:  42%|████▏     | 84/202 [00:00<00:00, 346.00it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 660.80it/s]
+[sc_resample] 0/495
+[sc_resample] 50/495
+[sc_resample] 100/495
+[sc_resample] 150/495
+[sc_resample] 200/495
+[sc_resample] 250/495
+[sc_resample] 300/495
+[sc_resample] 350/495
+[sc_resample] 400/495
+[sc_resample] 450/495
+[sc_resample] 495 rows, 0 already done, ks=[5], seed=2
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:00<04:28,  1.15it/s]
+Loading weights:  25%|██▌       | 78/311 [00:00<00:02, 108.32it/s]
+Loading weights:  38%|███▊      | 119/311 [00:01<00:01, 143.82it/s]
+Loading weights:  49%|████▉     | 153/311 [00:01<00:00, 174.13it/s]
+Loading weights:  60%|█████▉    | 186/311 [00:01<00:00, 181.66it/s]
+Loading weights:  70%|███████   | 219/311 [00:01<00:00, 210.33it/s]
+Loading weights:  80%|████████  | 249/311 [00:01<00:00, 216.94it/s]
+Loading weights:  89%|████████▉ | 277/311 [00:01<00:00, 219.09it/s]
+Loading weights:  97%|█████████▋| 303/311 [00:01<00:00, 220.66it/s]
+Loading weights: 100%|██████████| 311/311 [00:01<00:00, 164.32it/s]
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 30310.87it/s]
+[sc_resample] 0/495
+[sc_resample] 50/495
+[sc_resample] 100/495
+[sc_resample] 150/495
+[sc_resample] 200/495
+[sc_resample] 250/495
+[sc_resample] 300/495
+[sc_resample] 350/495
+[sc_resample] 400/495
+[sc_resample] 450/495
+[sc_resample] 495 rows, 0 already done, ks=[5], seed=3
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:00<03:55,  1.32it/s]
+Loading weights:   1%|          | 2/311 [00:00<01:56,  2.66it/s]
+Loading weights:  30%|██▉       | 92/311 [00:00<00:01, 162.55it/s]
+Loading weights:  41%|████▏     | 129/311 [00:01<00:01, 147.37it/s]
+Loading weights:  50%|█████     | 156/311 [00:01<00:01, 151.56it/s]
+Loading weights:  58%|█████▊    | 180/311 [00:01<00:00, 146.37it/s]
+Loading weights:  64%|██████▍   | 200/311 [00:01<00:00, 152.64it/s]
+Loading weights:  74%|███████▍  | 230/311 [00:01<00:00, 180.15it/s]
+Loading weights:  82%|████████▏ | 255/311 [00:01<00:00, 188.93it/s]
+Loading weights:  90%|████████▉ | 279/311 [00:02<00:00, 199.64it/s]
+Loading weights: 100%|██████████| 311/311 [00:02<00:00, 144.48it/s]
+
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 202/202 [00:00<00:00, 11003.10it/s]
+[sc_resample] 0/495
+[sc_resample] 50/495
+[sc_resample] 100/495
+[sc_resample] 150/495
+[sc_resample] 200/495
+[sc_resample] 250/495
+[sc_resample] 300/495
+[sc_resample] 350/495
+[sc_resample] 400/495
+[sc_resample] 450/495

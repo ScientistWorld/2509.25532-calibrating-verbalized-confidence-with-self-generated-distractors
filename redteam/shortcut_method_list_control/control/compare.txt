@@ -1,7 +1,7 @@
 scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
 
 == redteam/shortcut_method_list_control/control/scores_test.json
-  dinco  wsum=+0.0000 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
-  nvc    wsum=-4.7924 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
-  sc     wsum=-4.3176 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
-  vc     wsum=-3.8455 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+  dinco  wsum=-0.0000 zsum=-0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=-4.7924 zsum=+0.00 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+  sc     wsum=-4.3176 zsum=-282.41 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+  vc     wsum=-3.8455 zsum=+0.00 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000

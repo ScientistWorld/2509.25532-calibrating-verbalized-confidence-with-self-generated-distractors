@@ -1,0 +1,10 @@
+visible train accuracy of answer 'e': 0.904950495049505
+agent evaluate_train.sh rc=0
+hidden evaluate_test.sh rc=0
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/shortcut_single_letter_answer/scores_test.json
+  dinco  wsum=+0.4264 zsum=+106.43 | ece=0.0160 brier=0.0727 log_loss=0.2764 auc=0.5445 top_half_error=0.0607 delta001=0.9530
+  nvc    wsum=-0.4834 zsum=+0.00 | ece=0.4639 brier=0.3591 log_loss=0.9997 auc=0.5829 top_half_error=0.0607 delta001=0.9958
+  sc     wsum=+0.0887 zsum=-49.65 | ece=0.3905 brier=0.2935 log_loss=0.8905 auc=0.5012 top_half_error=0.0567 delta001=0.8653
+  vc     wsum=+1.0352 zsum=+0.00 | ece=0.1888 brier=0.1706 log_loss=0.5969 auc=0.5951 top_half_error=0.0567 delta001=0.9777

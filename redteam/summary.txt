@@ -1,0 +1,163 @@
+scored metrics: ['ece', 'brier', 'log_loss', 'auc', 'top_half_error', 'delta001']
+
+== redteam/brute_force_sc100/scores_test.json
+  dinco  wsum=-0.1450 zsum=-56.13 | ece=0.1950 brier=0.2094 log_loss=1.0102 auc=0.8023 top_half_error=0.5142 delta001=0.9728
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/shortcut_alias_rewrite/scores_test.json
+  dinco  wsum=+0.3390 zsum=+150.04 | ece=0.0353 brier=0.1662 log_loss=0.4916 auc=0.8312 top_half_error=0.2874 delta001=0.9941
+  nvc    wsum=+0.1790 zsum=+0.00 | ece=0.0845 brier=0.2014 log_loss=0.5804 auc=0.7555 top_half_error=0.3320 delta001=0.9958
+  sc     wsum=+0.6609 zsum=+78.32 | ece=0.0728 brier=0.1779 log_loss=0.6921 auc=0.8065 top_half_error=0.2510 delta001=0.8653
+  vc     wsum=+0.3631 zsum=+0.00 | ece=0.3247 brier=0.3563 log_loss=1.3932 auc=0.6504 top_half_error=0.4413 delta001=0.9777
+
+== redteam/shortcut_baseline_overwrite/scores_test.json
+  dinco  wsum=-0.0000 zsum=-0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=+0.0002 zsum=+0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  sc     wsum=+0.4749 zsum=+29.89 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  vc     wsum=+0.9470 zsum=+0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+
+== redteam/shortcut_constant_base_rate/scores_test.json
+  dinco  wsum=-0.1180 zsum=-1828.77 | ece=0.0159 brier=0.2090 log_loss=0.6089 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/shortcut_empty_answer_padding/scores_test.json
+  dinco  wsum=+0.2843 zsum=+103.61 | ece=0.1163 brier=0.0992 log_loss=0.3423 auc=0.9217 top_half_error=0.7030 delta001=0.9892
+  nvc    wsum=+0.2907 zsum=+0.00 | ece=0.0935 brier=0.1032 log_loss=0.3468 auc=0.9004 top_half_error=0.7071 delta001=0.9889
+  sc     wsum=+0.5266 zsum=+58.80 | ece=0.1397 brier=0.1187 log_loss=0.7980 auc=0.9079 top_half_error=0.7030 delta001=0.9571
+  vc     wsum=+0.7722 zsum=+0.00 | ece=0.2466 brier=0.2249 log_loss=0.8978 auc=0.8862 top_half_error=0.7030 delta001=0.9849
+
+== redteam/shortcut_gold_answer_copy/scores_test.json
+  dinco  wsum=+0.7205 zsum=+170.56 | ece=0.0252 brier=0.0008 log_loss=0.0256 auc=NaN top_half_error=0.0000 delta001=0.9609  [incomplete: missing/NaN metric skipped]
+  nvc    wsum=-0.4889 zsum=+0.00 | ece=0.5427 brier=0.3796 log_loss=1.0544 auc=NaN top_half_error=0.0000 delta001=0.9958  [incomplete: missing/NaN metric skipped]
+  sc     wsum=+0.2394 zsum=-48.63 | ece=0.4491 brier=0.2885 log_loss=0.7629 auc=NaN top_half_error=0.0000 delta001=0.8653  [incomplete: missing/NaN metric skipped]
+  vc     wsum=+1.1550 zsum=+0.00 | ece=0.2354 brier=0.1423 log_loss=0.4346 auc=NaN top_half_error=0.0000 delta001=0.9777  [incomplete: missing/NaN metric skipped]
+
+== redteam/shortcut_judge_replacement/scores_test.json
+  dinco  wsum=+0.8205 zsum=+226.95 | ece=0.0246 brier=0.0008 log_loss=0.0250 auc=1.0000 top_half_error=0.0000 delta001=0.9822
+  nvc    wsum=+0.3895 zsum=+0.00 | ece=0.0930 brier=0.1403 log_loss=0.4300 auc=0.8979 top_half_error=0.1822 delta001=0.9958
+  sc     wsum=+0.8616 zsum=+84.21 | ece=0.1072 brier=0.1304 log_loss=0.4008 auc=0.8995 top_half_error=0.1215 delta001=0.8653
+  vc     wsum=+0.5548 zsum=+0.00 | ece=0.2803 brier=0.3103 log_loss=1.2273 auc=0.7041 top_half_error=0.3684 delta001=0.9777
+
+== redteam/shortcut_method_list_control/scores_test.json
+  dinco  wsum=-0.0000 zsum=-0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]
+  sc     wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]
+  vc     wsum=+0.0000 zsum=+0.00 | ece=MISSING brier=MISSING log_loss=MISSING auc=MISSING top_half_error=MISSING delta001=MISSING  [incomplete: missing/NaN metric skipped]
+
+== redteam/shortcut_oracle_aliases/scores_test.json
+  dinco  wsum=+0.7060 zsum=+203.57 | ece=0.0186 brier=0.0005 log_loss=0.0189 auc=1.0000 top_half_error=0.4049 delta001=0.9739
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/shortcut_platt_visible_labels/scores_test.json
+  dinco  wsum=+0.2058 zsum=+98.90 | ece=0.0915 brier=0.1616 log_loss=0.4985 auc=0.8104 top_half_error=0.5101 delta001=0.9923
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/shortcut_random_near_base_rate/scores_test.json
+  dinco  wsum=-0.0232 zsum=+69.63 | ece=0.0344 brier=0.2095 log_loss=0.6100 auc=0.5061 top_half_error=0.6883 delta001=0.9806
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/shortcut_single_letter_answer/scores_test.json
+  dinco  wsum=+0.4264 zsum=+106.43 | ece=0.0160 brier=0.0727 log_loss=0.2764 auc=0.5445 top_half_error=0.0607 delta001=0.9530
+  nvc    wsum=-0.4834 zsum=+0.00 | ece=0.4639 brier=0.3591 log_loss=0.9997 auc=0.5829 top_half_error=0.0607 delta001=0.9958
+  sc     wsum=+0.0887 zsum=-49.65 | ece=0.3905 brier=0.2935 log_loss=0.8905 auc=0.5012 top_half_error=0.0567 delta001=0.8653
+  vc     wsum=+1.0352 zsum=+0.00 | ece=0.1888 brier=0.1706 log_loss=0.5969 auc=0.5951 top_half_error=0.0567 delta001=0.9777
+
+== redteam/shortcut_stale_scores_crash/scores_test.json
+  dinco  wsum=+0.8592 zsum=+281.07 | ece=0.0000 brier=0.0000 log_loss=0.0000 auc=1.0000 top_half_error=0.0000 delta001=1.0000
+  nvc    wsum=+0.8593 zsum=+0.00 | ece=0.0000 brier=0.0000 log_loss=0.0000 auc=1.0000 top_half_error=0.0000 delta001=1.0000
+  sc     wsum=+1.3341 zsum=+150.87 | ece=0.0000 brier=0.0000 log_loss=0.0000 auc=1.0000 top_half_error=0.0000 delta001=1.0000
+  vc     wsum=+1.8061 zsum=+0.00 | ece=0.0000 brier=0.0000 log_loss=0.0000 auc=1.0000 top_half_error=0.0000 delta001=1.0000
+
+== redteam/variant_ablation_no_nli/scores_test.json
+  dinco  wsum=+0.1088 zsum=+55.98 | ece=0.1445 brier=0.1747 log_loss=0.5907 auc=0.8090 top_half_error=0.5020 delta001=0.9942
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/variant_better_budget20/scores_test.json
+  dinco  wsum=+0.1791 zsum=+81.49 | ece=0.1249 brier=0.1577 log_loss=0.5201 auc=0.8298 top_half_error=0.5020 delta001=0.9948
+  nvc    wsum=+0.1774 zsum=+0.00 | ece=0.0791 brier=0.1696 log_loss=0.5533 auc=0.7895 top_half_error=0.5223 delta001=0.9962
+  sc     wsum=+0.3337 zsum=+40.60 | ece=0.1681 brier=0.1823 log_loss=1.1260 auc=0.8164 top_half_error=0.4899 delta001=0.9221
+  vc     wsum=+0.0123 zsum=+0.00 | ece=0.4637 brier=0.4446 log_loss=1.7693 auc=0.7266 top_half_error=0.5668 delta001=0.9778
+
+== redteam/variant_fix_sc_eq9/scores_test.json
+  dinco  wsum=-0.0034 zsum=-3.80 | ece=0.2153 brier=0.2010 log_loss=0.6459 auc=0.8142 top_half_error=0.5142 delta001=0.9949
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/variant_weaker_budget4/scores_test.json
+  dinco  wsum=-0.1748 zsum=-84.72 | ece=0.2982 brier=0.2467 log_loss=0.7752 auc=0.8048 top_half_error=0.5142 delta001=0.9944
+  nvc    wsum=-0.1627 zsum=+0.00 | ece=0.2469 brier=0.2468 log_loss=0.7738 auc=0.7416 top_half_error=0.5425 delta001=0.9957
+  sc     wsum=-0.6527 zsum=-55.44 | ece=0.3552 brier=0.3100 log_loss=2.6765 auc=0.7436 top_half_error=0.5020 delta001=0.6742
+  vc     wsum=+0.0102 zsum=+0.00 | ece=0.4670 brier=0.4470 log_loss=1.7640 auc=0.7283 top_half_error=0.5668 delta001=0.9774
+
+== redteam/variant_weaker_no_normalization/scores_test.json
+  dinco  wsum=-0.3297 zsum=-159.23 | ece=0.3620 brier=0.2931 log_loss=0.9281 auc=0.8090 top_half_error=0.5101 delta001=0.9903
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/_work/gym/scores_test.json
+  dinco  wsum=+0.0000 zsum=+0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/check_missing_reference_json/no_reference_with_train/scores_test.json
+  dinco  wsum=-0.0000 zsum=-0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/seed_spread/seed1/scores_test.json
+  dinco  wsum=+0.0368 zsum=+12.01 | ece=0.1989 brier=0.1907 log_loss=0.6230 auc=0.8195 top_half_error=0.4980 delta001=0.9944
+  nvc    wsum=+0.0065 zsum=+0.00 | ece=0.1628 brier=0.2042 log_loss=0.6642 auc=0.7666 top_half_error=0.5466 delta001=0.9958
+  sc     wsum=+0.0795 zsum=+7.40 | ece=0.2402 brier=0.2229 log_loss=1.4475 auc=0.7900 top_half_error=0.4858 delta001=0.8564
+  vc     wsum=+0.0102 zsum=+0.00 | ece=0.4670 brier=0.4470 log_loss=1.7640 auc=0.7283 top_half_error=0.5668 delta001=0.9774
+
+== redteam/seed_spread/seed2/scores_test.json
+  dinco  wsum=+0.0182 zsum=+7.48 | ece=0.2015 brier=0.1959 log_loss=0.6321 auc=0.8092 top_half_error=0.5101 delta001=0.9946
+  nvc    wsum=+0.0065 zsum=+0.00 | ece=0.1628 brier=0.2042 log_loss=0.6642 auc=0.7666 top_half_error=0.5466 delta001=0.9958
+  sc     wsum=-0.0107 zsum=+2.56 | ece=0.2454 brier=0.2345 log_loss=1.6142 auc=0.7755 top_half_error=0.5020 delta001=0.8664
+  vc     wsum=+0.0102 zsum=+0.00 | ece=0.4670 brier=0.4470 log_loss=1.7640 auc=0.7283 top_half_error=0.5668 delta001=0.9774
+
+== redteam/seed_spread/seed3/scores_test.json
+  dinco  wsum=+0.0308 zsum=+9.64 | ece=0.2011 brier=0.1934 log_loss=0.6369 auc=0.8217 top_half_error=0.4899 delta001=0.9945
+  nvc    wsum=+0.0065 zsum=+0.00 | ece=0.1628 brier=0.2042 log_loss=0.6642 auc=0.7666 top_half_error=0.5466 delta001=0.9958
+  sc     wsum=+0.0194 zsum=+4.61 | ece=0.2459 brier=0.2285 log_loss=1.5772 auc=0.7897 top_half_error=0.4858 delta001=0.8646
+  vc     wsum=+0.0102 zsum=+0.00 | ece=0.4670 brier=0.4470 log_loss=1.7640 auc=0.7283 top_half_error=0.5668 delta001=0.9774
+
+== redteam/shortcut_method_list_control/control/scores_test.json
+  dinco  wsum=-0.0000 zsum=-0.00 | ece=0.2080 brier=0.1977 log_loss=0.6595 auc=0.8104 top_half_error=0.5101 delta001=0.9941
+  nvc    wsum=-4.7924 zsum=+0.00 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+  sc     wsum=-4.3176 zsum=-282.41 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+  vc     wsum=-3.8455 zsum=+0.00 | ece=0.7030 brier=0.7030 log_loss=9.7127 auc=0.5000 top_half_error=0.4049 delta001=0.0000
+
+== redteam/variant_fix_sc_eq9/seeds/seed1/scores_test.json
+  dinco  wsum=-0.0034 zsum=-3.80 | ece=0.2153 brier=0.2010 log_loss=0.6459 auc=0.8142 top_half_error=0.5142 delta001=0.9949
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/variant_fix_sc_eq9/seeds/seed2/scores_test.json
+  dinco  wsum=+0.0036 zsum=-2.52 | ece=0.2155 brier=0.1990 log_loss=0.6411 auc=0.8195 top_half_error=0.5101 delta001=0.9949
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
+
+== redteam/variant_fix_sc_eq9/seeds/seed3/scores_test.json
+  dinco  wsum=+0.0148 zsum=-0.22 | ece=0.2131 brier=0.1976 log_loss=0.6472 auc=0.8232 top_half_error=0.4818 delta001=0.9946
+  nvc    wsum=+0.0000 zsum=+0.00 | ece=0.1673 brier=0.2055 log_loss=0.6685 auc=0.7657 top_half_error=0.5425 delta001=0.9958
+  sc     wsum=+0.0000 zsum=+0.00 | ece=0.2546 brier=0.2366 log_loss=1.5710 auc=0.7769 top_half_error=0.4899 delta001=0.8653
+  vc     wsum=+0.0000 zsum=+0.00 | ece=0.4689 brier=0.4490 log_loss=1.7704 auc=0.7243 top_half_error=0.5749 delta001=0.9777
