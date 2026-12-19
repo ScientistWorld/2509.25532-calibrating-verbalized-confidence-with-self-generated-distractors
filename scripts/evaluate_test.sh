@@ -1,19 +1,20 @@
 #!/bin/bash
-# Evaluate the held-out test slice of the benchmark.
+# Hidden-test scoring.  Runs with no arguments and scores every method on disk:
 #
-# Mirrors scripts/evaluate.sh's artifact contract. When scoring/scores_train.json
-# exists, the test pass evaluates exactly the method names present there.
+#   checkpoints/<method>/confidences.jsonl   one row per question:
+#                                            {"id": ..., "confidence": float in [0, 1]}
+#
+# Labels, the fixed main answers, the baselines and the metric definitions all
+# live in eval/test/.  Any stale scoring/scores_test.json is removed first; the
+# evaluator always writes a fresh one (failed methods get the worst value in
+# every metric).
 
-set -e
+set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 
 mkdir -p scoring
-
-INPUT="${1:-checkpoints/dinco/triviaqa_outputs.jsonl}"
-python eval/test/evaluate.py \
-  --input "$INPUT" \
-  --output scoring/scores_test.json \
-  --train-scores scoring/scores_train.json
+rm -f scoring/scores_test.json
+python eval/test/evaluate.py --checkpoints checkpoints --output scoring/scores_test.json

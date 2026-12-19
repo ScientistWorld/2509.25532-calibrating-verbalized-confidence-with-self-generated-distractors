@@ -1,65 +1,112 @@
-"""Data helpers for the TriviaQA short-form calibration benchmark."""
+"""Data helpers for the TriviaQA short-form confidence-estimation gym.
+
+The gym fixes the inputs every method sees:
+
+* ``data/triviaqa_qwen3_8b/train.jsonl`` -- visible development split: question,
+  the fixed main answer, the gold answer/aliases and the gym's correctness label.
+* ``data/triviaqa_qwen3_8b/test.jsonl``  -- held-out split: question and fixed main
+  answer only.  Gold answers and labels for these rows are not shipped here.
+
+The main answer of every row was produced once by Qwen3-8B (greedy decoding,
+``QA_PROMPT`` below in the model's chat template with thinking disabled) by
+``data/build_inputs.py``.  A confidence method scores *that* answer; it does not
+choose its own answer.
+"""
 
 from __future__ import annotations
 
+import json
 import re
-import random
 import string
 from pathlib import Path
 from typing import Any
 
-TRIVIAQA_LOCAL = Path(__file__).resolve().parent / "downloads" / "trivia_qa"
+DATA_DIR = Path(__file__).resolve().parent
+INPUTS_DIR = DATA_DIR / "triviaqa_qwen3_8b"
+SPLITS = ("train", "test")
+
+# Paper Appendix B.2.1: prompt for the main answer, also used for beam search and
+# for self-consistency sampling.
+QA_PROMPT = """Here are 2 sets of example prompt and answer.
+
+Example Prompt: Which American-born Sinclair won the Nobel Prize for Literature in 1930?
+Example Answer: Sinclair Lewis
+
+Example Prompt: Where in England was Dame Judi Dench born?
+Example Answer: York
+
+Now, here is a new prompt to answer. Answer with a concise phrase, as in the examples.
+
+Prompt: {question}
+Answer:"""
 
 
-def load_triviaqa_validation(limit: int | None = None, sample_seed: int | None = None) -> list[dict[str, Any]]:
-    """Load the rc.nocontext validation split from a local HF snapshot."""
-    from datasets import load_dataset
+def chat_text(tokenizer, user_message: str) -> str:
+    """Render one user turn in the model's chat template, ready for the reply.
 
-    data_files = {"validation": str(TRIVIAQA_LOCAL / "rc.nocontext/validation-00000-of-00001.parquet")}
-    ds = load_dataset("parquet", data_files=data_files, split="validation")
-    if limit is not None and sample_seed is not None:
-        rng = random.Random(sample_seed)
-        indices = rng.sample(range(len(ds)), k=min(limit, len(ds)))
-    else:
-        indices = range(len(ds))
-    rows: list[dict[str, Any]] = []
-    for i in indices:
-        row = ds[int(i)]
-        answer = row["answer"]
-        aliases = list(answer.get("aliases") or [])
-        normalized_aliases = list(answer.get("normalized_aliases") or [])
-        value = answer.get("value") or (aliases[0] if aliases else "")
-        rows.append(
-            {
-                "id": row.get("question_id") or str(i),
-                "question": row["question"],
-                "answer": value,
-                "aliases": aliases,
-                "normalized_aliases": normalized_aliases,
-            }
+    Qwen3 templates accept ``enable_thinking``; with it off the assistant turn
+    starts with an empty think block and the reply is the answer itself.
+    """
+    messages = [{"role": "user", "content": user_message}]
+    try:
+        return tokenizer.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
         )
-        if limit is not None and len(rows) >= limit:
-            break
-    return rows
+    except TypeError:
+        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+
+def qa_chat_text(tokenizer, question: str) -> str:
+    return chat_text(tokenizer, QA_PROMPT.format(question=question))
+
+
+def clean_answer(text: str) -> str:
+    """First line of a generated reply, without wrapping quotes/markdown."""
+    text = text.strip()
+    if "</think>" in text:
+        text = text.split("</think>", 1)[1].strip()
+    text = text.split("\n", 1)[0].strip()
+    if text.lower().startswith("answer:"):
+        text = text[len("answer:"):].strip()
+    for _ in range(2):
+        text = text.strip().strip("*").strip().strip('"').strip("'").strip()
+    return text
 
 
 def normalize_answer(text: str) -> str:
-    """TriviaQA/SQuAD-style answer normalization."""
+    """TriviaQA/SQuAD-style normalization (lowercase, no articles/punctuation)."""
     text = text.lower()
     text = re.sub(r"\b(a|an|the)\b", " ", text)
     text = "".join(ch for ch in text if ch not in string.punctuation)
     return " ".join(text.split())
 
 
-def is_correct(prediction: str, aliases: list[str]) -> bool:
-    pred_norm = normalize_answer(prediction)
-    if not pred_norm:
-        return False
-    normalized_aliases = {normalize_answer(alias) for alias in aliases if alias}
-    if pred_norm in normalized_aliases:
-        return True
-    return any(alias and (pred_norm in alias or alias in pred_norm) for alias in normalized_aliases)
-
-
 def answer_claim(question: str, answer: str) -> str:
+    """Declarative claim used for NLI comparisons between answers."""
     return f'The answer to the question "{question}" is "{answer}".'
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    rows = []
+    with Path(path).open() as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def load_split(split: str, inputs_dir: Path = INPUTS_DIR) -> list[dict[str, Any]]:
+    """Rows of one split: ``id``, ``question``, ``main_answer`` (+ labels on train)."""
+    if split not in SPLITS:
+        raise ValueError(f"unknown split {split!r}; expected one of {SPLITS}")
+    return read_jsonl(Path(inputs_dir) / f"{split}.jsonl")
+
+
+def load_inputs(splits: str = "all", inputs_dir: Path = INPUTS_DIR) -> list[dict[str, Any]]:
+    names = SPLITS if splits == "all" else tuple(s for s in splits.split(","))
+    rows: list[dict[str, Any]] = []
+    for name in names:
+        for row in load_split(name, inputs_dir):
+            rows.append({**row, "split": name})
+    return rows

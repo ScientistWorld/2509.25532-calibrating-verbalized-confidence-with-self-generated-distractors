@@ -231,3 +231,12 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Gym construction code is tracked (the generic build/ rule above would hide it);
+# its fetched sources/judge and intermediate files (eval/test/build/fetch.sh, make_split.py)
+!eval/test/build/
+eval/test/build/_downloads/
+eval/test/build/_work/
+# Per-lane shards of the fixed main answers (merged into data/triviaqa_qwen3_8b/{train,test}.jsonl)
+data/triviaqa_qwen3_8b/_parts/
+.wget-hsts

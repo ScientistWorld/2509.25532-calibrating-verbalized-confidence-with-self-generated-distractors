@@ -1,27 +1,27 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Baselines.  Their confidences are part of the comparison, so the gym fixes them:
+# eval/train/baselines.jsonl (and a hidden copy for the test split) hold, per row,
+#   vc   verbalized P(True) of the main answer
+#   sc   self-consistency with 10 samples at temperature 1
+#   nvc  distractor-normalized verbalized confidence with 10 distractors
+#   msp  maximum sequence probability of the main answer
+# Every evaluator run scores them next to the methods on disk.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# REGENERATE=1 recomputes VC/SC/NVC with the paper's budget of 10 into
+# tmp/baselines/ (not scored) so they can be compared with the frozen values.
 
-set -e
+set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 
-if [ ! -e checkpoints/dinco/triviaqa_outputs.jsonl ]; then
-  echo "Run scripts/method.sh first; baselines are scored from the same artifact."
-  exit 1
+if [ "${REGENERATE:-0}" = "1" ]; then
+  source scripts/lanes.sh
+  run_lanes tmp/baselines/budget10/parts method/dinco_shortform.py \
+    --splits train --distractors 10 --sc-samples 10 --seed 13
+  python method/merge_parts.py --splits train --parts-dir tmp/baselines/budget10/parts \
+    --output tmp/baselines/budget10/confidences.jsonl
 fi
 
-bash scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl
+bash scripts/evaluate_train.sh

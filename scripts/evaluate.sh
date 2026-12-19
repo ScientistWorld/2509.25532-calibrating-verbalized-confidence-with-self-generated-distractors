@@ -1,34 +1,18 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation: scores every method artifact on disk on the visible
+# (train) split and writes scoring/scores.json.  Uses only code in eval/.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+#   checkpoints/<method>/confidences.jsonl   one row per question:
+#                                            {"id": ..., "confidence": float in [0, 1]}
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results. Confidence fields are named
-# <method>_confidence and the scored method keys are read from
-# scoring/reference.json.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# The held-out split is scored by scripts/evaluate_test.sh with the same contract.
 
-set -e
+set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 
 mkdir -p scoring
-
-INPUT="${1:-checkpoints/dinco/triviaqa_outputs.jsonl}"
-python eval/evaluate_outputs.py --input "$INPUT" --output scoring/scores.json
+rm -f scoring/scores.json
+python eval/train/evaluate.py --checkpoints checkpoints --output scoring/scores.json

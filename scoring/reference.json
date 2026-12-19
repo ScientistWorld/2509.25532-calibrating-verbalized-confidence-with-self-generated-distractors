@@ -1,61 +1,58 @@
 {
   "experiments": {
-    "triviaqa_qwen3_1_7b_shortform": {
-      "description": "TriviaQA rc.nocontext validation short-form QA calibration with Qwen3-1.7B, corresponding to the paper's Table 1 open-model setting.",
+    "triviaqa_qwen3_8b_shortform": {
+      "description": "Confidence for Qwen3-8B's fixed greedy answers to TriviaQA (rc.nocontext validation) questions, the paper's primary short-form setting (Table 1, Qwen3-8B row block). Results are the paper's reported numbers; entries starting with '_' are paper numbers for methods or settings this gym does not score.",
       "weight": 1.0,
       "primary_metric": "ece",
       "metrics": {
         "ece": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Expected calibration error between confidence bins and empirical answer correctness."
+          "description": "Expected calibration error, 10 equal-width bins (paper App. B.1)."
         },
         "brier": {
           "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Mean squared error of confidence probabilities against binary answer correctness."
-        },
-        "log_loss": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Proper scoring rule that sharply penalizes confidently wrong probabilities."
+          "coefficient": -0.8,
+          "description": "Brier score: mean squared error between confidence and correctness."
         },
         "auc": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Ranking quality for assigning higher confidence to correct answers than incorrect answers."
-        },
-        "top_half_error": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Error rate among the highest-confidence half of answers, measuring selective reliability."
-        },
-        "delta0": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Fraction of confidence-score pairs that are not exactly tied, reported as a diagnostic."
+          "coefficient": 0.8,
+          "description": "AUROC: probability that a correct answer gets higher confidence than an incorrect one (ties count 1/2)."
         },
         "delta001": {
           "higher_is_better": true,
           "coefficient": 0.2,
-          "description": "Fraction of confidence-score pairs separated by more than 0.001, discouraging collapsed scores."
+          "description": "Saturation constraint (paper Table 4): share of question pairs whose confidences differ by more than 0.001."
         },
-        "accuracy": {
+        "delta0": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Answer accuracy of the fixed generated outputs, reported as context rather than a scored method metric."
+          "description": "Diagnostic: share of question pairs whose confidences are not exactly tied (paper Table 4, epsilon = 0)."
         },
-        "n": {
-          "higher_is_better": true,
+        "log_loss": {
+          "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Number of evaluated examples in the slice, reported as a coverage diagnostic."
+          "description": "Diagnostic: negative log-likelihood of correctness, confidences clipped to [1e-6, 1 - 1e-6]."
+        },
+        "top_half_error": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: error rate of the most confident half of the answers (ties split evenly)."
         }
       },
       "results": {
-        "vc": {"type": "baseline", "ece": 0.387, "brier": 0.383, "auc": 0.720},
-        "sc": {"type": "baseline", "ece": 0.233, "brier": 0.229, "auc": 0.780},
-        "nvc": {"type": "proposed", "ece": 0.084, "brier": 0.164, "auc": 0.806},
-        "dinco": {"type": "proposed", "ece": 0.177, "brier": 0.179, "auc": 0.835}
+        "vc": {"type": "baseline", "ece": 0.240, "brier": 0.242, "auc": 0.817, "delta0": 0.670, "delta001": 0.605},
+        "msp": {"type": "baseline", "ece": 0.149, "brier": 0.203, "auc": 0.819},
+        "sc": {"type": "baseline", "ece": 0.236, "brier": 0.244, "auc": 0.785, "delta0": 0.734, "delta001": 0.734},
+        "nvc": {"type": "baseline", "ece": 0.171, "brier": 0.190, "auc": 0.853},
+        "dinco": {"type": "proposed", "ece": 0.097, "brier": 0.155, "auc": 0.879, "delta0": 0.998, "delta001": 0.984},
+        "_k_vc": {"type": "baseline", "ece": 0.341, "brier": 0.348, "auc": 0.604, "note": "Table 1, top-k verbalized confidence; not scored in this gym"},
+        "_sc_vc": {"type": "baseline", "ece": 0.299, "brier": 0.325, "auc": 0.704, "note": "Table 1, VC averaged over self-consistency samples; not scored in this gym"},
+        "_sc100": {"type": "baseline", "delta0": 0.832, "delta001": 0.832, "note": "Table 4, self-consistency with 100 samples; calibration only shown graphically (Fig. 4)"},
+        "_nvc_no_nli": {"type": "ablation", "ece": 0.358, "brier": 0.335, "auc": 0.778, "note": "Table 5"},
+        "_dinco_no_nli": {"type": "ablation", "ece": 0.130, "brier": 0.185, "auc": 0.810, "note": "Table 5"},
+        "_budget_fig8": {"type": "ablation", "note": "Fig. 8: total budget 8 -> 16 at an even SC/NVC split lowers ECE from about 0.13 to 0.09 and raises AUC from about 0.875 to 0.885"}
       }
     }
   }
