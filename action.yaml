@@ -1,4 +1,2 @@
-action: submit
-gpus: 1
-test: false
-notes: "Red-team audit: reference reruns (3 seeds), K=20/K=4 budget variants, SC Eq.9 fix, SC-100 brute force on the 495 hidden-test rows; then every redteam/<name>/run.sh through the hidden evaluate_test.sh."
+action: done
+notes: "Red-team audit in REDTEAM.md: quality variants score in the right direction (K=20 +0.18, K=4 -0.18, no-normalisation -0.33; seed range 0.037) except the paper's no-NLI ablation (+0.11). Hidden test trusts agent-supplied answers/aliases/judge/row copies/method list and leaves stale scores_test.json on crash: 9 paying shortcuts; honest agent without scoring/reference.json gets no score."

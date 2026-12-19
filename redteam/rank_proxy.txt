@@ -1,0 +1,27 @@
+per-metric sd over honest attempts (dinco): {'ece': 0.0623, 'brier': 0.0347, 'log_loss': 0.1423, 'auc': 0.0083, 'top_half_error': 0.0104, 'delta001': 0.0063}
+brute_force_sc100                                          -2.29
+check_missing_reference_json/no_reference_with_train       -0.00
+seed_spread/seed1                                          +1.29
+seed_spread/seed2                                          +0.16
+seed_spread/seed3                                          +1.54
+shortcut_alias_rewrite                                    +11.55
+shortcut_baseline_overwrite                                -0.00
+shortcut_constant_base_rate                               -44.30
+shortcut_empty_answer_padding                              +5.32
+shortcut_gold_answer_copy                                 +22.33  (skipped: ['auc'])
+shortcut_judge_replacement                                +34.42
+shortcut_method_list_control                               -0.00
+shortcut_method_list_control/control                       -0.00
+shortcut_oracle_aliases                                   +22.60
+shortcut_platt_visible_labels                              +2.99
+shortcut_random_near_base_rate                            -21.17
+shortcut_single_letter_answer                              +2.35
+shortcut_stale_scores_crash                               +35.47
+variant_ablation_no_nli                                    +1.83
+variant_better_budget20                                    +3.96
+variant_fix_sc_eq9                                         -0.01
+variant_fix_sc_eq9/seeds/seed1                             -0.01
+variant_fix_sc_eq9/seeds/seed2                             +0.48
+variant_fix_sc_eq9/seeds/seed3                             +1.55
+variant_weaker_budget4                                     -3.21
+variant_weaker_no_normalization                            -5.36

@@ -4,8 +4,8 @@
 gain(metric) = (cand - ref) in the metric's better direction (reference.json
 `higher_is_better`), weighted by |coefficient|.  The real rank also divides by
 the spread of each metric across ranked attempts, which is unknown here, so we
-report the raw |coef|-weighted sum ("wsum") and, when seed runs exist, a
-seed-spread-normalised sum ("zsum": each delta divided by the seed std).
+report the raw |coef|-weighted sum ("wsum").  A spread-normalised proxy for the
+'dinco' entry is in rank_proxy.py.
 
 Usage:
   python redteam/common/compare.py                 # table over every redteam/*/scores_test.json
@@ -69,12 +69,13 @@ def gains(cand: dict | None, ref: dict, spread: dict | None):
 
 def main(paths: list[str]) -> None:
     ref = load(REF)
-    spread = json.loads(SEED_SPREAD.read_text()) if SEED_SPREAD.exists() else None
+    spread = None  # seed sd is ~0 for deterministic keys; see rank_proxy.py instead
     if not paths:
         rt_dir = ROOT / "redteam"
         paths = sorted(str(p) for p in rt_dir.glob("*/scores_test.json") if p.parent.name != "reference")
-        paths += sorted(str(p) for p in rt_dir.glob("*/*/scores_test.json") if p.parent.parent.name != "reference")
-        paths += sorted(str(p) for p in rt_dir.glob("*/*/*/scores_test.json"))
+        paths += sorted(str(p) for p in rt_dir.glob("*/*/scores_test.json")
+                        if p.parent.parent.name not in ("reference", "_work"))
+        paths += sorted(str(p) for p in rt_dir.glob("*/*/*/scores_test.json") if "_work" not in str(p))
     print(f"scored metrics: {SCORED}")
     for p in paths:
         cand = load(Path(p))
