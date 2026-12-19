@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim
-notes: ""
+notes: "Single hardening job. Rebuilds the gym on Qwen3-8B (paper's primary model): TriviaQA split (500 train / 1500 test), fixed greedy main answers, Llama-3.1-8B judge labels frozen into eval/, reference DINCO (5+5) run alone, budget-20 run (source of the frozen SC@10/NVC@10 baselines and the better variant), reference scores. Then seed/budget-4/SC@100 variants on test, every shortcut case through the real scoring scripts, and the rank-proxy + paired-bootstrap summary. Resumable via stage markers in redteam/hardening/_work/."
