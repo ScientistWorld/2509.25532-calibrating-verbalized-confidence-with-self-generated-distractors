@@ -2,12 +2,18 @@
 
 ## Research Question
 
-Large language models can answer short factual questions while expressing confidence in those answers. The problem is to estimate whether an individual generated answer is correct using only the question, the model's generated text, and model-accessible uncertainty signals, then produce a scalar confidence score that is well calibrated against actual correctness.
+A language model answers a short factual question. How confident should we be that this particular answer is correct? The task is to produce, for every (question, answer) pair, a number in [0, 1] that behaves like a probability of correctness: among answers given confidence about p, a fraction of about p should be correct. Answers that are correct should also get higher confidence than answers that are wrong.
+
+The answer is fixed. Every method scores the same answer per question (Qwen3-8B's greedy reply), so methods differ only in how they estimate confidence, never in what they answer.
 
 ## Why It Matters
 
-Poor confidence estimates make generated answers hard to trust: overconfident wrong answers are especially costly, while underconfident correct answers reduce usefulness. A good solution should identify uncertainty on a per-answer basis without relying on ground-truth labels at inference time.
+Language models are often confidently wrong. A confidence signal that is calibrated per answer lets a user or a downstream system decide when to trust, verify or abstain. In practice no labelled calibration data exists for the questions a model is asked, so the estimate has to come from the model itself, without fitting anything to correctness labels.
+
+## Regime
+
+Zero-resource, training-free confidence estimation (the paper's setting): the confidence may use the question, the fixed answer, the answering model (Qwen3-8B: prompting, sampling, beam search, token probabilities, its own judgments) and a small natural-language-inference model. It may not use correctness labels, gold answers, larger or external models, or a calibration map fitted to labels. See `scoring/CONSTRAINTS.md`.
 
 ## Success Criteria
 
-A successful system should assign higher confidence to correct answers than incorrect answers and should be calibrated: among examples assigned a confidence near `p`, roughly a fraction `p` should be correct. Evaluation is on short-form open-domain question answering, where generated answers are marked correct against accepted aliases and confidence quality is measured by calibration and ranking metrics.
+Lower expected calibration error and Brier score than the reference and the standard baselines, a ranking of correct above incorrect answers (AUROC) at least as good, and confidences that stay distinct across questions instead of collapsing onto a few values.

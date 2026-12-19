@@ -7,8 +7,9 @@ judge's next-token probability of "Yes" (vs "No") exceeds 0.5.  Labels are
 computed once, here, and frozen:
 
 * eval/test/labels.jsonl   test rows: answer, gold, label     (hidden test only)
-* eval/train/labels.jsonl  train rows: answer, label          (visible)
-* data/triviaqa_qwen3_8b/train.jsonl gains gold_answer, aliases, correct
+* eval/train/labels.jsonl  train rows: answer, gold, label    (visible, for scoring and error analysis)
+
+Labels never go into data/: method inputs carry no correctness information.
 """
 
 from __future__ import annotations
@@ -181,14 +182,9 @@ def main() -> None:
     write_jsonl(ROOT / "eval" / "test" / "labels.jsonl", judged["test"])
     write_jsonl(
         ROOT / "eval" / "train" / "labels.jsonl",
-        [{"id": r["id"], "main_answer": r["main_answer"], "correct": r["correct"]} for r in judged["train"]],
+        [{"id": r["id"], "main_answer": r["main_answer"], "gold_answer": r["gold_answer"],
+          "aliases": r["aliases"], "correct": r["correct"]} for r in judged["train"]],
     )
-    by_id = {r["id"]: r for r in judged["train"]}
-    train_rows = []
-    for row in splits["train"]:
-        j = by_id[row["id"]]
-        train_rows.append({**row, "gold_answer": j["gold_answer"], "aliases": j["aliases"], "correct": j["correct"]})
-    write_jsonl(inputs_dir / "train.jsonl", train_rows)
     (HERE / "_work").mkdir(parents=True, exist_ok=True)
     (HERE / "_work" / "judge_report.json").write_text(json.dumps(report, indent=2) + "\n")
 

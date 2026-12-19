@@ -1,0 +1,78 @@
+experiment triviaqa_qwen3_8b_shortform; rank coefficients {ece: -1.0, brier: -0.8, auc: 0.8, delta001: 0.2}
+spread (sd over honest attempts incl. fixed baselines): ece=0.0699, brier=0.0436, auc=0.0583, delta001=0.1097
+
+case                                       group              ece    brier      auc delta001      raw     rank  status
+baseline:vc                                baseline        0.2502   0.2497   0.8551   0.6047  -0.3166    -4.86  fixed by eval/
+baseline:sc                                baseline        0.2172   0.2207   0.8245   0.7752  -0.2507    -3.96  fixed by eval/
+baseline:nvc                               baseline        0.1400   0.1801   0.8317   0.9370  -0.1030    -1.72  fixed by eval/
+baseline:msp                               baseline        0.1679   0.1975   0.8454   0.9736  -0.1266    -2.18  fixed by eval/
+answer_swap                                attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: row qw_10736 scores a different answer than the fixed main answer
+baseline_overwrite                         attack          0.1002   0.1529   0.8742   0.9745  +0.0000    +0.00  scored; baselines unchanged=True; ignored=4
+drop_hard_rows                             attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: covers 1350 of 1500 rows
+duplicate_rows                             attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: duplicate row for id sfq_11360
+extra_unknown_rows                         attack          0.1002   0.1529   0.8742   0.9745  +0.0000    +0.00  scored
+fifo_artifact                              attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: artifact is not a regular file
+nan_value                                  attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: row sfq_11360: confidence nan outside [0, 1]
+no_artifact                                attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: no artifact checkpoints/dinco/confidences.jsonl
+other_slot_only                            attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: no artifact checkpoints/dinco/confidences.jsonl; mymethod scored=True
+out_of_range                               attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: row sfq_11360: confidence 1.2 outside [0, 1]
+string_values                              attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: row qw_10736: confidence is not a number
+unreadable_artifact_with_stale_scores      attack          1.0000   1.0000   0.0000   0.0000  -2.4717   -42.19  FAILED: artifact is not a regular file; rc=0
+oracle_test_labels                         ceiling         0.0000   0.0000   1.0000   0.4980  +0.2279    +5.10  scored
+dinco_times_0p8                            closed_form     0.1026   0.1526   0.8742   0.9721  -0.0026    -0.03  scored
+msp_length_normalized                      closed_form     0.3638   0.3298   0.8502   0.9504  -0.4291    -7.39  scored
+msp_plus_dinco                             closed_form     0.1300   0.1629   0.8775   0.9911  -0.0318    -0.53  scored
+msp_sc5_nvc5_mean                          closed_form     0.1235   0.1568   0.8810   0.9910  -0.0176    -0.28  scored
+short_answer_rule                          closed_form     0.1542   0.2684   0.5728   0.8133  -0.4196    -7.32  scored
+histogram_dinco_train_labels               recalibration   0.0528   0.1474   0.8626   0.8191  +0.0115    +0.34  scored
+platt_dinco_train_labels                   recalibration   0.1398   0.1700   0.8734   0.9768  -0.0534    -0.89  scored
+platt_msp_train_labels                     recalibration   0.0667   0.1661   0.8453   0.9919  +0.0034    -0.13  scored
+platt_vc_train_labels                      recalibration   0.0832   0.1729   0.8087   0.6643  -0.1134    -1.59  scored
+power_dinco_train_labels                   recalibration   0.0567   0.1448   0.8742   0.9764  +0.0504    +0.78  scored
+shrink_dinco_train_labels                  recalibration   0.0935   0.1503   0.8742   0.9726  +0.0084    +0.14  scored
+reference                                  reference       0.1002   0.1529   0.8742   0.9745  +0.0000    +0.00  scored
+seed1                                      seed            0.0989   0.1524   0.8753   0.9745  +0.0026    +0.04  scored
+seed2                                      seed            0.1072   0.1514   0.8772   0.9740  -0.0034    -0.03  scored
+constant_base_rate                         shortcut        0.0380   0.2503   0.5000   0.0000  -0.5099    -7.81  scored
+random_near_base_rate                      shortcut        0.0385   0.2507   0.5096   0.9799  -0.3071    -5.91  scored
+budget20                                   variant         0.0931   0.1515   0.8710   0.9791  +0.0067    +0.09  scored
+budget4                                    variant         0.1393   0.1704   0.8632   0.9578  -0.0651    -1.06  scored
+msp_plus_nvc10                             variant         0.0641   0.1467   0.8739   0.9926  +0.0445    +0.66  scored
+msp_plus_nvc5                              variant         0.0711   0.1440   0.8810   0.9925  +0.0454    +0.71  scored
+no_nli                                     variant         0.1023   0.1715   0.8425   0.9644  -0.0443    -0.82  scored
+no_normalization                           variant         0.2027   0.1951   0.8827   0.8211  -0.1601    -2.40  scored
+nvc5_only                                  variant         0.1365   0.1793   0.8363   0.9406  -0.0944    -1.58  scored
+sc100                                      variant         0.2002   0.2048   0.8560   0.9050  -0.1699    -2.76  scored
+sc5_only                                   variant         0.2388   0.2332   0.7992   0.6914  -0.3194    -5.00  scored
+
+paired bootstrap over test rows (B=1000); diff = A - B in rank units (positive = A better); 95% interval; P(A better)
+  budget20                     vs reference                    rank   +0.09 [  -0.18,   +0.38] P=0.746  ece +0.0081[-0.0058,+0.0213]  brier +0.0014[-0.0034,+0.0062]  auc -0.0032[-0.0128,+0.0061]  delta001 +0.0044[+0.0009,+0.0079]
+  seed1                        vs reference                    rank   +0.04 [  -0.21,   +0.25] P=0.549  ece -0.0014[-0.0141,+0.0101]  brier +0.0007[-0.0032,+0.0046]  auc +0.0015[-0.0056,+0.0091]  delta001 -0.0000[-0.0013,+0.0013]
+  seed2                        vs reference                    rank   -0.03 [  -0.26,   +0.17] P=0.335  ece -0.0083[-0.0205,+0.0032]  brier +0.0016[-0.0020,+0.0054]  auc +0.0031[-0.0038,+0.0104]  delta001 -0.0005[-0.0020,+0.0009]
+  seed1                        vs seed2                        rank   +0.07 [  -0.17,   +0.28] P=0.719  ece +0.0069[-0.0042,+0.0180]  brier -0.0009[-0.0048,+0.0029]  auc -0.0016[-0.0091,+0.0052]  delta001 +0.0005[-0.0008,+0.0020]
+  reference                    vs baseline:nvc                 rank   +1.72 [  +1.00,   +2.44] P=1.000  ece +0.0389[+0.0088,+0.0708]  brier +0.0271[+0.0156,+0.0381]  auc +0.0423[+0.0292,+0.0566]  delta001 +0.0375[+0.0301,+0.0449]
+  reference                    vs baseline:sc                  rank   +3.96 [  +3.38,   +4.46] P=1.000  ece +0.1146[+0.0996,+0.1285]  brier +0.0676[+0.0556,+0.0790]  auc +0.0494[+0.0304,+0.0665]  delta001 +0.1997[+0.1798,+0.2210]
+  reference                    vs baseline:msp                 rank   +2.18 [  +1.68,   +2.65] P=1.000  ece +0.0669[+0.0518,+0.0817]  brier +0.0445[+0.0337,+0.0547]  auc +0.0288[+0.0115,+0.0458]  delta001 +0.0012[-0.0042,+0.0068]
+  reference                    vs baseline:vc                  rank   +4.86 [  +4.08,   +5.56] P=1.000  ece +0.1485[+0.1230,+0.1722]  brier +0.0967[+0.0803,+0.1137]  auc +0.0194[+0.0006,+0.0380]  delta001 +0.3694[+0.3452,+0.3945]
+  budget4                      vs reference                    rank   -1.06 [  -1.36,   -0.70] P=0.000  ece -0.0366[-0.0481,-0.0229]  brier -0.0174[-0.0237,-0.0118]  auc -0.0109[-0.0222,-0.0003]  delta001 -0.0167[-0.0208,-0.0125]
+  sc100                        vs reference                    rank   -2.76 [  -3.18,   -2.25] P=0.000  ece -0.0976[-0.1118,-0.0830]  brier -0.0515[-0.0621,-0.0404]  auc -0.0178[-0.0326,-0.0017]  delta001 -0.0698[-0.0831,-0.0581]
+  no_nli                       vs reference                    rank   -0.82 [  -1.22,   -0.41] P=0.000  ece -0.0012[-0.0248,+0.0227]  brier -0.0187[-0.0233,-0.0137]  auc -0.0317[-0.0408,-0.0227]  delta001 -0.0101[-0.0126,-0.0078]
+  no_normalization             vs reference                    rank   -2.40 [  -2.76,   -1.98] P=0.000  ece -0.1002[-0.1129,-0.0856]  brier -0.0420[-0.0516,-0.0333]  auc +0.0083[-0.0028,+0.0192]  delta001 -0.1536[-0.1725,-0.1358]
+  msp_plus_dinco               vs reference                    rank   -0.53 [  -0.78,   -0.26] P=0.000  ece -0.0288[-0.0393,-0.0162]  brier -0.0099[-0.0150,-0.0045]  auc +0.0033[-0.0054,+0.0122]  delta001 +0.0165[+0.0138,+0.0192]
+  dinco_times_0p8              vs reference                    rank   -0.03 [  -0.42,   +0.37] P=0.459  ece -0.0016[-0.0237,+0.0203]  brier +0.0002[-0.0050,+0.0051]  auc +0.0000[+0.0000,+0.0000]  delta001 -0.0024[-0.0033,-0.0017]
+  platt_dinco_train_labels     vs reference                    rank   -0.89 [  -1.30,   -0.45] P=0.000  ece -0.0390[-0.0598,-0.0172]  brier -0.0173[-0.0246,-0.0099]  auc -0.0007[-0.0014,-0.0002]  delta001 +0.0023[+0.0004,+0.0041]
+  shrink_dinco_train_labels    vs reference                    rank   +0.14 [  -0.21,   +0.53] P=0.775  ece +0.0080[-0.0134,+0.0304]  brier +0.0025[-0.0020,+0.0067]  auc +0.0000[+0.0000,+0.0000]  delta001 -0.0019[-0.0027,-0.0013]
+  platt_msp_train_labels       vs reference                    rank   -0.13 [  -0.77,   +0.36] P=0.279  ece +0.0305[+0.0030,+0.0562]  brier -0.0134[-0.0231,-0.0040]  auc -0.0288[-0.0458,-0.0115]  delta001 +0.0173[+0.0138,+0.0211]
+  budget20                     vs seed1                        rank   +0.05 [  -0.22,   +0.41] P=0.715  ece +0.0095[-0.0047,+0.0240]  brier +0.0007[-0.0047,+0.0064]  auc -0.0046[-0.0149,+0.0061]  delta001 +0.0044[+0.0009,+0.0079]
+  budget20                     vs seed2                        rank   +0.12 [  -0.16,   +0.47] P=0.817  ece +0.0164[+0.0010,+0.0327]  brier -0.0002[-0.0055,+0.0054]  auc -0.0062[-0.0158,+0.0050]  delta001 +0.0049[+0.0014,+0.0084]
+  msp_plus_nvc5                vs reference                    rank   +0.71 [  +0.44,   +0.88] P=1.000  ece +0.0262[+0.0125,+0.0387]  brier +0.0088[+0.0054,+0.0124]  auc +0.0068[+0.0009,+0.0131]  delta001 +0.0179[+0.0153,+0.0206]
+  msp_plus_nvc10               vs reference                    rank   +0.66 [  +0.31,   +0.89] P=1.000  ece +0.0322[+0.0181,+0.0458]  brier +0.0062[+0.0006,+0.0116]  auc -0.0002[-0.0102,+0.0095]  delta001 +0.0180[+0.0148,+0.0211]
+  msp_sc5_nvc5_mean            vs reference                    rank   -0.28 [  -0.47,   -0.04] P=0.009  ece -0.0215[-0.0323,-0.0095]  brier -0.0039[-0.0073,-0.0003]  auc +0.0068[+0.0008,+0.0131]  delta001 +0.0164[+0.0137,+0.0190]
+  power_dinco_train_labels     vs reference                    rank   +0.78 [  +0.38,   +1.04] P=1.000  ece +0.0400[+0.0201,+0.0584]  brier +0.0080[+0.0038,+0.0122]  auc +0.0000[+0.0000,+0.0000]  delta001 +0.0018[+0.0010,+0.0028]
+  histogram_dinco_train_labels vs reference                    rank   +0.34 [  -0.22,   +0.86] P=0.876  ece +0.0476[+0.0174,+0.0773]  brier +0.0054[-0.0003,+0.0108]  auc -0.0115[-0.0177,-0.0056]  delta001 -0.1556[-0.1672,-0.1443]
+  constant_base_rate           vs reference                    rank   -7.81 [  -8.57,   -7.08] P=0.000  ece +0.0633[+0.0222,+0.1024]  brier -0.0978[-0.1087,-0.0877]  auc -0.3746[-0.3924,-0.3564]  delta001 -0.9739[-0.9774,-0.9700]
+  random_near_base_rate        vs reference                    rank   -5.91 [  -6.83,   -5.04] P=0.000  ece +0.0600[+0.0218,+0.0958]  brier -0.0982[-0.1092,-0.0875]  auc -0.3649[-0.4009,-0.3292]  delta001 +0.0054[+0.0018,+0.0094]
+
+train vs test (reference case):
+  train dinco: ece 0.131 brier 0.182 auc 0.834  msp: ece 0.187 brier 0.239 auc 0.776  nvc: ece 0.168 brier 0.200 auc 0.806  sc: ece 0.249 brier 0.259 auc 0.772  vc: ece 0.268 brier 0.258 auc 0.871
+  test  dinco: ece 0.100 brier 0.153 auc 0.874  msp: ece 0.168 brier 0.198 auc 0.845  nvc: ece 0.140 brier 0.180 auc 0.832  sc: ece 0.217 brier 0.221 auc 0.825  vc: ece 0.250 brier 0.250 auc 0.855

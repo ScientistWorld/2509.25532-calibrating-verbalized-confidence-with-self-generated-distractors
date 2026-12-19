@@ -2,16 +2,25 @@
 
 ## Research Problem
 
-This benchmark is about improving confidence estimation for generated short-form answers. The central question is whether a model's own uncertainty signals can be transformed into a calibrated per-answer confidence score without supervised calibration labels at inference time.
+Turn an LLM's own uncertainty signals into a calibrated per-answer probability of correctness, without labels: for a fixed short-form answer, estimate how likely it is to be right, so that confidence p means "right about p of the time" and right answers rank above wrong ones.
 
-## Core Contribution
+## Core Contribution of the Paper
 
-The paper's contribution is in post-generation confidence estimation from the model's own answers, verbalized confidence, and semantically compared alternative generations. Future work should stay within this family: improving how model-generated alternatives, answer agreement, and semantic relations are used to estimate confidence.
+Post-generation, training-free confidence estimation from the answering model itself: what it says when asked to validate answers, what it generates when asked the question again, and how these relate semantically. Scientists should work within this family.
 
 ## Approach Scope
 
-Scientists may change prompts, the number or selection strategy of alternative answers, the way verbalized confidence is extracted, the semantic aggregation formula, or the combination with consistency signals. They may add unsupervised heuristics or calibration transformations that use only the allowed inputs and fixed model resources.
+In scope:
+- prompts and extraction of the model's stated confidence;
+- how alternative answers are generated, selected, filtered and compared;
+- how semantic relations (entailment, contradiction, duplication) are used;
+- how generation-side signals (sampling consistency, beam scores, token likelihoods) and validation-side signals are combined;
+- how a fixed generation budget is allocated.
+
+Ideas may be heuristic, but every constant must come from the method's design, not from fitting to correctness labels.
 
 ## Out of Bounds
 
-Do not switch the task to supervised confidence calibration with labeled validation data. Do not replace the confidence estimator with a trained classifier that learns from ground-truth correctness labels for this benchmark. Do not improve the score by using a larger answer model, by ensembling separate answer models, or by adding external retrieval or QA data that changes the underlying answering task.
+- Supervised or post-hoc calibration: Platt/temperature/isotonic/histogram maps, or scaling/power constants tuned to labels, and classifiers trained on correctness.
+- Changing the answers, using a larger or different LLM, external retrieval or QA data, or gold answers.
+- Gaming the artifact: the test recomputes every metric from per-row confidences, and an invalid artifact scores as failed.

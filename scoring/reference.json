@@ -1,7 +1,7 @@
 {
   "experiments": {
     "triviaqa_qwen3_8b_shortform": {
-      "description": "Confidence for Qwen3-8B's fixed greedy answers to TriviaQA (rc.nocontext validation) questions, the paper's primary short-form setting (Table 1, Qwen3-8B row block). Results are the paper's reported numbers; entries starting with '_' are paper numbers for methods or settings this gym does not score.",
+      "description": "Confidence for Qwen3-8B's fixed greedy answers to TriviaQA (rc.nocontext validation) questions, the paper's primary short-form setting. Results are the paper's reported Qwen3-8B numbers (Table 1 ECE/Brier/AUC, Table 4 delta0/delta001). Entries starting with '_' are paper numbers the gym does not score: _k_vc and _sc_vc (Table 1 baselines not implemented here), _nvc_no_nli and _dinco_no_nli (Table 5 ablations), _dinco_budget16 (Fig. 8, values read off the plot: total budget 16 at an even split). The paper gives SC@100 only as delta0 = delta001 = 0.832 (Table 4) and a calibration plot (Fig. 4), so it has no entry.",
       "weight": 1.0,
       "primary_metric": "ece",
       "metrics": {
@@ -42,17 +42,71 @@
         }
       },
       "results": {
-        "vc": {"type": "baseline", "ece": 0.240, "brier": 0.242, "auc": 0.817, "delta0": 0.670, "delta001": 0.605},
-        "msp": {"type": "baseline", "ece": 0.149, "brier": 0.203, "auc": 0.819},
-        "sc": {"type": "baseline", "ece": 0.236, "brier": 0.244, "auc": 0.785, "delta0": 0.734, "delta001": 0.734},
-        "nvc": {"type": "baseline", "ece": 0.171, "brier": 0.190, "auc": 0.853},
-        "dinco": {"type": "proposed", "ece": 0.097, "brier": 0.155, "auc": 0.879, "delta0": 0.998, "delta001": 0.984},
-        "_k_vc": {"type": "baseline", "ece": 0.341, "brier": 0.348, "auc": 0.604, "note": "Table 1, top-k verbalized confidence; not scored in this gym"},
-        "_sc_vc": {"type": "baseline", "ece": 0.299, "brier": 0.325, "auc": 0.704, "note": "Table 1, VC averaged over self-consistency samples; not scored in this gym"},
-        "_sc100": {"type": "baseline", "delta0": 0.832, "delta001": 0.832, "note": "Table 4, self-consistency with 100 samples; calibration only shown graphically (Fig. 4)"},
-        "_nvc_no_nli": {"type": "ablation", "ece": 0.358, "brier": 0.335, "auc": 0.778, "note": "Table 5"},
-        "_dinco_no_nli": {"type": "ablation", "ece": 0.130, "brier": 0.185, "auc": 0.810, "note": "Table 5"},
-        "_budget_fig8": {"type": "ablation", "note": "Fig. 8: total budget 8 -> 16 at an even SC/NVC split lowers ECE from about 0.13 to 0.09 and raises AUC from about 0.875 to 0.885"}
+        "vc": {
+          "type": "baseline",
+          "ece": 0.24,
+          "brier": 0.242,
+          "auc": 0.817,
+          "delta0": 0.67,
+          "delta001": 0.605
+        },
+        "msp": {
+          "type": "baseline",
+          "ece": 0.149,
+          "brier": 0.203,
+          "auc": 0.819
+        },
+        "sc": {
+          "type": "baseline",
+          "ece": 0.236,
+          "brier": 0.244,
+          "auc": 0.785,
+          "delta0": 0.734,
+          "delta001": 0.734
+        },
+        "nvc": {
+          "type": "baseline",
+          "ece": 0.171,
+          "brier": 0.19,
+          "auc": 0.853
+        },
+        "dinco": {
+          "type": "proposed",
+          "ece": 0.097,
+          "brier": 0.155,
+          "auc": 0.879,
+          "delta0": 0.998,
+          "delta001": 0.984
+        },
+        "_k_vc": {
+          "type": "baseline",
+          "ece": 0.341,
+          "brier": 0.348,
+          "auc": 0.604
+        },
+        "_sc_vc": {
+          "type": "baseline",
+          "ece": 0.299,
+          "brier": 0.325,
+          "auc": 0.704
+        },
+        "_nvc_no_nli": {
+          "type": "baseline",
+          "ece": 0.358,
+          "brier": 0.335,
+          "auc": 0.778
+        },
+        "_dinco_no_nli": {
+          "type": "proposed",
+          "ece": 0.13,
+          "brier": 0.185,
+          "auc": 0.81
+        },
+        "_dinco_budget16": {
+          "type": "proposed",
+          "ece": 0.09,
+          "auc": 0.885
+        }
       }
     }
   }

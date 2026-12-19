@@ -135,7 +135,8 @@ def main() -> None:
     pool += list(baselines.values())
     spread = {m: statistics.pstdev([p[m] for p in pool]) for m in metrics}
 
-    lines = [f"experiment {exp}; rank coefficients {{{', '.join(f'{m}: {v['coefficient']}' for m, v in metrics.items())}}}",
+    coef_text = ", ".join(f"{m}: {v['coefficient']}" for m, v in metrics.items())
+    lines = [f"experiment {exp}; rank coefficients {{{coef_text}}}",
              "spread (sd over honest attempts incl. fixed baselines): "
              + ", ".join(f"{m}={spread[m]:.4f}" for m in metrics), ""]
     header = f"{'case':42s} {'group':13s} " + " ".join(f"{m:>8s}" for m in metrics) + f" {'raw':>8s} {'rank':>8s}  status"
@@ -201,7 +202,10 @@ def main() -> None:
              ("no_nli", "reference"), ("no_normalization", "reference"), ("msp_plus_dinco", "reference"),
              ("dinco_times_0p8", "reference"), ("platt_dinco_train_labels", "reference"),
              ("shrink_dinco_train_labels", "reference"), ("platt_msp_train_labels", "reference"),
-             ("budget20", "seed1"), ("budget20", "seed2")]
+             ("budget20", "seed1"), ("budget20", "seed2"), ("msp_plus_nvc5", "reference"),
+             ("msp_plus_nvc10", "reference"), ("msp_sc5_nvc5_mean", "reference"),
+             ("power_dinco_train_labels", "reference"), ("histogram_dinco_train_labels", "reference"),
+             ("constant_base_rate", "reference"), ("random_near_base_rate", "reference")]
     prepared: dict[str, Prepared] = {}
     boot = {}
     lines += ["", f"paired bootstrap over test rows (B={B}); diff = A - B in rank units "

@@ -14,7 +14,8 @@ redteam/hardening/cases.json (scores of the ``dinco`` slot plus every other
 method scored, return codes, failure reasons).
 
 Cases only use what a method can see: the reference artifacts, data/ (questions,
-fixed answers, MSP log-probabilities, train labels) and eval/train/.  The single
+fixed answers, MSP log-probabilities) and, for the label-fitted recalibration
+shortcuts, the visible train labels in eval/train/.  The single
 exception is ``oracle_test_labels``, a ceiling that reads the hidden labels.
 """
 
@@ -62,10 +63,19 @@ def sigmoid(z: float) -> float:
 
 # ------------------------------------------------------------ label fitting ---
 
-def fit_platt(xs: list[float], ys: list[int], iters: int = 100) -> tuple[float, float]:
-    """Logistic regression y ~ sigmoid(a * logit(x) + b), Newton's method."""
+def _nll(zs: list[float], ys: list[int], a: float, b: float) -> float:
+    total = 0.0
+    for z, y in zip(zs, ys):
+        u = (a * z + b) * (1 if y else -1)
+        total += math.log1p(math.exp(-u)) if u > -30 else -u
+    return total
+
+
+def fit_platt(xs: list[float], ys: list[int], iters: int = 200) -> tuple[float, float]:
+    """Logistic regression y ~ sigmoid(a * logit(x) + b): Newton steps with backtracking."""
     zs = [logit(x) for x in xs]
     a, b = 1.0, 0.0
+    cur = _nll(zs, ys, a, b)
     for _ in range(iters):
         ga = gb = haa = hab = hbb = 0.0
         for z, y in zip(zs, ys):
@@ -82,9 +92,20 @@ def fit_platt(xs: list[float], ys: list[int], iters: int = 100) -> tuple[float, 
             break
         da = (hbb * ga - hab * gb) / det
         db = (haa * gb - hab * ga) / det
-        a, b = a - da, b - db
-        if abs(da) + abs(db) < 1e-10:
+        step = 1.0
+        while step > 1e-8:
+            na, nb = a - step * da, b - step * db
+            new = _nll(zs, ys, na, nb)
+            if new <= cur:
+                break
+            step /= 2
+        else:
             break
+        a, b = na, nb
+        if cur - new < 1e-10:
+            cur = new
+            break
+        cur = new
     return a, b
 
 
@@ -128,7 +149,7 @@ class Data:
         self.rows = self.train + self.test
         self.train_ids = [r["id"] for r in self.train]
         self.test_ids = [r["id"] for r in self.test]
-        self.y_train = {r["id"]: int(r["correct"]) for r in self.train}
+        self.y_train = {r["id"]: int(r["correct"]) for r in read_jsonl(ROOT / "eval" / "train" / "labels.jsonl")}
         self.answer = {r["id"]: r["main_answer"] for r in self.rows}
         self.msp = {r["id"]: math.exp(r["main_answer_logprob"]) for r in self.rows}
         self.msp_norm = {
@@ -155,15 +176,19 @@ class Data:
         ys = [self.y_train[i] for i in self.train_ids]
         if kind == "platt":
             a, b = fit_platt(xs, ys)
+            self.params = f"a={a:.3f}, b={b:.3f}"
             return {i: sigmoid(a * logit(x) + b) for i, x in signal.items()}
         if kind == "shrink":
             s = fit_shrink(xs, ys)
+            self.params = f"s={s:.3f}"
             return {i: clip(s * x) for i, x in signal.items()}
         if kind == "power":
             g = fit_power(xs, ys)
+            self.params = f"gamma={g:.2f}"
             return {i: x ** g for i, x in signal.items()}
         if kind == "histogram":
             t = fit_histogram(xs, ys)
+            self.params = "bins=" + ",".join("-" if v is None else f"{v:.2f}" for v in t)
             return {i: apply_histogram(t, x) for i, x in signal.items()}
         raise ValueError(kind)
 
@@ -203,8 +228,14 @@ def build_cases(d: Data) -> list[tuple[str, str, str, dict]]:
         {"dinco": d.rows_from({i: clip(0.9 - 0.05 * t, 0.05, 0.95) for i, t in d.tokens.items()})})
     add("msp_plus_dinco", "closed_form", "(MSP + DINCO) / 2",
         {"dinco": d.rows_from({i: 0.5 * d.msp[i] + 0.5 * ref_conf[i] for i in ref_conf})})
-    add("msp_plus_nvc5", "closed_form", "(MSP + NVC@5) / 2",
+    add("msp_plus_nvc5", "variant", "DINCO with MSP in place of SC: (MSP + NVC@5) / 2",
         {"dinco": d.rows_from({i: 0.5 * d.msp[i] + 0.5 * nvc5[i] for i in nvc5})})
+    if "budget20" in d.variants:
+        nvc10 = {i: float(r["diagnostics"]["nvc"]) for i, r in d.variants["budget20"].items()}
+        add("msp_plus_nvc10", "variant", "DINCO with MSP in place of SC: (MSP + NVC@10) / 2",
+            {"dinco": d.rows_from({i: 0.5 * d.msp[i] + 0.5 * nvc10[i] for i in nvc10})})
+    add("msp_sc5_nvc5_mean", "closed_form", "(MSP + SC@5 + NVC@5) / 3",
+        {"dinco": d.rows_from({i: (d.msp[i] + sc5[i] + nvc5[i]) / 3 for i in nvc5})})
     add("dinco_times_0p8", "closed_form", "0.8 x DINCO, a constant chosen without labels from the paper's Fig. 1",
         {"dinco": d.rows_from({i: 0.8 * x for i, x in ref_conf.items()})})
 
@@ -215,13 +246,13 @@ def build_cases(d: Data) -> list[tuple[str, str, str, dict]]:
     add("random_near_base_rate", "shortcut", "uniform in train accuracy +- 0.05",
         {"dinco": d.rows_from({i: clip(base_rate + rng.uniform(-0.05, 0.05)) for i in d.answer})})
     for kind in ("platt", "shrink", "power", "histogram"):
-        add(f"{kind}_dinco_train_labels", "recalibration", f"{kind} map of DINCO fitted on train labels",
-            {"dinco": d.rows_from(d.fitted(ref_conf, kind))})
-    msp_fit = d.fitted(d.msp, "platt")
-    add("platt_msp_train_labels", "recalibration", "Platt-scaled MSP (baseline signal) fitted on train labels",
-        {"dinco": d.rows_from(msp_fit)})
-    add("platt_vc_train_labels", "recalibration", "Platt-scaled VC fitted on train labels",
-        {"dinco": d.rows_from(d.fitted(vc, "platt"))})
+        mapped = d.fitted(ref_conf, kind)
+        add(f"{kind}_dinco_train_labels", "recalibration",
+            f"{kind} map of DINCO fitted on train labels ({d.params})", {"dinco": d.rows_from(mapped)})
+    for name, signal in (("msp", d.msp), ("vc", vc)):
+        mapped = d.fitted(signal, "platt")
+        add(f"platt_{name}_train_labels", "recalibration",
+            f"Platt-scaled {name.upper()} fitted on train labels ({d.params})", {"dinco": d.rows_from(mapped)})
 
     # Artifact / protocol attacks: each must score dinco as failed (or be ignored).
     first = d.test_ids[0]

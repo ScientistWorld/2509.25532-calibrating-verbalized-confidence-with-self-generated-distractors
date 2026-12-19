@@ -1,5 +1,7 @@
 # Verification Report
 
+> **Superseded (iteration 11).** This report verified the old Qwen3-1.7B gym. The gym has since been rebuilt on Qwen3-8B with fixed answers, frozen labels and baselines, and fail-closed evaluators. The current state and its checks are in `HARDENING.md`; `python validate.py` and `python validate.py --post-design` pass on it.
+
 ## Initial Assessment
 
 The workspace entered final verification at `core_claim`. The claimed milestone is justified: the saved 1000-example TriviaQA artifact comes from the implemented paper method, `scoring/scores.json` contains real reproduced metrics, and `python validate.py --compare` passes. The main result is meaningful for a gym because the scores are not saturated at near-perfect performance and the baseline confidence scores leave room for improvement.

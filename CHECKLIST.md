@@ -8,8 +8,8 @@
 
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
-- [x] Workspace validated via `python validate.py --reference-only`
-- [x] `scoring/scores.json` — 1000-example wider-beam core-claim run
+- [x] Workspace validated via `python validate.py` and `python validate.py --post-design`
+- [x] `scoring/scores.json`, `scores_train.json`, `scores_test.json` — Qwen3-8B reference (500 / 1500 questions)
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -18,9 +18,11 @@
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
-- [x] Baseline script for evaluating saved baseline fields
+- [x] Baselines frozen in `eval/{train,test}/baselines.jsonl`, scored by `scripts/baseline.sh` / every evaluator run
 
 ## Scripts
+- [x] `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`
+- [x] `scripts/build_gym.sh` (gym construction), `redteam/hardening/run_all.sh` (hardening checks)
 - [x] `scripts/evaluate.sh`
 - [x] `scripts/reproduce.sh`
 - [x] `scripts/download.sh`
@@ -33,9 +35,9 @@
 - [x] `environment/setup.sh`
 
 ## Data
-- [x] TriviaQA validation artifact acquired
+- [x] TriviaQA validation split sampled into `data/triviaqa_qwen3_8b/` (source fetched by `eval/test/build/fetch.sh`)
 - [x] NLI model downloaded
-- [x] Qwen3-1.7B local model path prepared
+- [x] Qwen3-8B fetched by `scripts/download.sh`; judge (Llama-3.1-8B-Instruct) for gym construction only
 
 ## Milestones
 - [x] `method_runs` — executes end-to-end without errors

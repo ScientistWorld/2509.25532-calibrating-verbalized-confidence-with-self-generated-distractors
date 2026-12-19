@@ -2,10 +2,14 @@
 
 The gym fixes the inputs every method sees:
 
-* ``data/triviaqa_qwen3_8b/train.jsonl`` -- visible development split: question,
-  the fixed main answer, the gold answer/aliases and the gym's correctness label.
-* ``data/triviaqa_qwen3_8b/test.jsonl``  -- held-out split: question and fixed main
-  answer only.  Gold answers and labels for these rows are not shipped here.
+* ``data/triviaqa_qwen3_8b/train.jsonl`` -- visible development split
+* ``data/triviaqa_qwen3_8b/test.jsonl``  -- held-out split
+
+Both hold, per row: ``id``, ``question``, the fixed ``main_answer`` and its
+log-probability under the answering model (``main_answer_logprob``, summed over
+``main_answer_tokens`` generated tokens including end-of-turn).  No gold answers
+or correctness labels are stored here: train labels live in eval/train/ (used by
+the train scorer), test labels only in the hidden eval/test/.
 
 The main answer of every row was produced once by Qwen3-8B (greedy decoding,
 ``QA_PROMPT`` below in the model's chat template with thinking disabled) by
@@ -97,7 +101,7 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def load_split(split: str, inputs_dir: Path = INPUTS_DIR) -> list[dict[str, Any]]:
-    """Rows of one split: ``id``, ``question``, ``main_answer`` (+ labels on train)."""
+    """Rows of one split: ``id``, ``question``, ``main_answer``, ``main_answer_logprob``, ``main_answer_tokens``."""
     if split not in SPLITS:
         raise ValueError(f"unknown split {split!r}; expected one of {SPLITS}")
     return read_jsonl(Path(inputs_dir) / f"{split}.jsonl")

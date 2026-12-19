@@ -1,10 +1,13 @@
 # Evaluation Targets
 
-## Primary: triviaqa_qwen3_1_7b_shortform
+## Primary: triviaqa_qwen3_8b_shortform
 
-Tests whether a confidence estimator can improve per-answer calibration for short-form open-domain QA while preserving ranking of correct answers above incorrect answers.
+Per-answer confidence for Qwen3-8B's fixed greedy answers to TriviaQA questions (500 visible / 1500 held-out), paper Table 1 (Qwen3-8B), Table 4 and Table 5 setting.
 
-- **Primary metric**: `ece` (lower is better)
-- **Additional benefit metrics**: `brier` (lower is better), `auc` (higher is better)
-- **Constraint metric**: `delta001` (higher is better), included to penalize overconfident saturation by rewarding distinct confidence values across examples
-- **How to run**: `scripts/method.sh` writes `checkpoints/dinco/triviaqa_outputs.jsonl`; `scripts/evaluate.sh` computes metrics and writes `scoring/scores.json`.
+- **Primary metric:** `ece` (lower is better, rank weight 1.0)
+- **Benefit metrics:** `brier` (lower, 0.8), `auc` (higher, 0.8)
+- **Constraint metric:** `delta001` (higher, 0.2): share of question pairs whose confidences differ by more than 0.001; guards against saturated or collapsed confidences
+- **Diagnostics (weight 0):** `delta0`, `log_loss`, `top_half_error`
+- **Baselines (fixed by the gym, scored in every run):** `vc`, `sc` (10 samples), `nvc` (10 alternatives), `msp`
+- **Reference to beat (`dinco`, held-out test):** ECE 0.100, Brier 0.153, AUROC 0.874, delta001 0.975
+- **How to run:** `scripts/method.sh` writes `checkpoints/dinco/confidences.jsonl` (GPU); `scripts/evaluate_train.sh` and `scripts/evaluate.sh` score the visible split; `scripts/evaluate_test.sh` scores the held-out split where `eval/test/` is present.

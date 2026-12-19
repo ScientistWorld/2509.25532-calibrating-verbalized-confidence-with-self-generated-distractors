@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-12-19 21:40] - core_claim
+- Hardening iteration: moved the gym to Qwen3-8B, the paper's primary model, restoring the paper's prompt, judge and Eq. 9 self-consistency.
+- Labels and baselines are frozen inside `eval/`. Evaluators fail closed and score every artifact on disk.
+- Held-out DINCO: ECE 0.100, Brier 0.153, AUROC 0.874 (paper 0.097 / 0.155 / 0.879). It beats every baseline beyond seed noise, and the NLI ablation now matches the paper.
+- `core_claim` stands. The budget-scaling claim (Fig. 8) is not reproduced beyond noise, and the long-form experiments are not part of this gym. See `HARDENING.md`.
+
 ### [2026-06-23 04:07] - core_claim
 - Final verification kept the milestone at `core_claim`.
 - Confirmed method/evaluation separation, standalone scoring, train/test wiring, URL availability, and Table 1 reference values.

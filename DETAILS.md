@@ -2,89 +2,118 @@
 
 - **Paper ID:** 2509.25532
 - **Title:** Calibrating Verbalized Confidence with Self-Generated Distractors
-- **Domain:** Language model calibration / question answering
-- **TL;DR:** DINCO calibrates a language model's stated confidence by normalizing it against confidence assigned to self-generated alternative answers.
+- **Domain:** Language-model calibration / question answering
+- **TL;DR:** A training-free way to turn a language model's own signals into a calibrated confidence that its short-form answer is correct.
 
 ## Short Summary
 
-The paper studies confidence estimation for generated answers, focusing on cases where a language model can verbalize whether its own answer is correct but tends to be overconfident. DINCO generates distractor answers for the same question, scores their verbalized confidence, filters them with semantic entailment and contradiction checks, and normalizes the main answer's confidence by the resulting competing confidence mass. It then averages this normalized confidence with a self-consistency estimate. The reported experiments show improved calibration error, Brier score, and AUROC on short-form QA and long-form factuality settings.
+When a language model answers a factual question and is asked whether its answer is correct, the probability it gives is badly calibrated: it is close to 1 for most answers, right or wrong. The paper proposes a confidence estimator that uses only the answering model itself (plus a small off-the-shelf natural-language-inference model) and no correctness labels or post-hoc calibration. It reports lower calibration error and better ranking of correct over incorrect answers than the standard training-free baselines on short-form and long-form QA.
 
-## Key Results
+## This Gym
 
-- On TriviaQA with Qwen3-1.7B, the paper reports substantially lower ECE for DINCO than raw verbalized confidence.
-- The NLI-weighted ablation is a secondary claim in the paper; this workspace documents it as not reproduced in the current Qwen3-1.7B run.
+- Setting: TriviaQA (rc.nocontext validation) questions answered by **Qwen3-8B**, the paper's main open model.
+- Every question comes with a **fixed answer** (Qwen3-8B, greedy). A method outputs one confidence per question that this answer is correct.
+- Correctness labels follow the paper's protocol (exact match against TriviaQA aliases, or the paper's Llama-3.1-8B-Instruct judge).
+- 500 visible development questions, 1500 held-out test questions; accuracy of the fixed answers is about 0.50 / 0.53.
 
----
+## Key Results (held-out test, 1500 questions)
+
+| confidence | ECE ↓ | Brier ↓ | AUROC ↑ |
+|---|---|---|---|
+| verbalized P(True) | 0.250 | 0.250 | 0.855 |
+| self-consistency, 10 samples | 0.217 | 0.221 | 0.825 |
+| sequence probability | 0.168 | 0.198 | 0.845 |
+| paper's normalized verbalized confidence, budget 10 | 0.140 | 0.180 | 0.832 |
+| **paper's method (reference), budget 10** | **0.100** | **0.153** | **0.874** |
+
+The paper reports 0.097 / 0.155 / 0.879 for its method in this setting.
 
 # Problem Definition
 
 ## Research Question
 
-Large language models can answer short factual questions while expressing confidence in those answers. The problem is to estimate whether an individual generated answer is correct using only the question, the model's generated text, and model-accessible uncertainty signals, then produce a scalar confidence score that is well calibrated against actual correctness.
+A language model answers a short factual question. How confident should we be that this particular answer is correct? The task is to produce, for every (question, answer) pair, a number in [0, 1] that behaves like a probability of correctness: among answers given confidence about p, a fraction of about p should be correct. Answers that are correct should also get higher confidence than answers that are wrong.
+
+The answer is fixed. Every method scores the same answer per question (Qwen3-8B's greedy reply), so methods differ only in how they estimate confidence, never in what they answer.
 
 ## Why It Matters
 
-Poor confidence estimates make generated answers hard to trust: overconfident wrong answers are especially costly, while underconfident correct answers reduce usefulness. A good solution should identify uncertainty on a per-answer basis without relying on ground-truth labels at inference time.
+Language models are often confidently wrong. A confidence signal that is calibrated per answer lets a user or a downstream system decide when to trust, verify or abstain. In practice no labelled calibration data exists for the questions a model is asked, so the estimate has to come from the model itself, without fitting anything to correctness labels.
+
+## Regime
+
+Zero-resource, training-free confidence estimation (the paper's setting): the confidence may use the question, the fixed answer, the answering model (Qwen3-8B: prompting, sampling, beam search, token probabilities, its own judgments) and a small natural-language-inference model. It may not use correctness labels, gold answers, larger or external models, or a calibration map fitted to labels. See `scoring/CONSTRAINTS.md`.
 
 ## Success Criteria
 
-A successful system should assign higher confidence to correct answers than incorrect answers and should be calibrated: among examples assigned a confidence near `p`, roughly a fraction `p` should be correct. Evaluation is on short-form open-domain question answering, where generated answers are marked correct against accepted aliases and confidence quality is measured by calibration and ranking metrics.
+Lower expected calibration error and Brier score than the reference and the standard baselines, a ranking of correct above incorrect answers (AUROC) at least as good, and confidences that stay distinct across questions instead of collapsing onto a few values.
 
----
-
-# Paper's Method
+# Paper's Method (high level)
 
 ## Key Contribution
 
-The paper proposes DINCO, a confidence estimator that calibrates a model's verbalized confidence by comparing the chosen answer against self-generated distractor answers and by combining the result with self-consistency.
+The paper starts from the observation that a model asked "is this answer correct?" agrees too readily with whatever answer it is shown, so its stated confidence is saturated near 1. It proposes a training-free estimator that corrects for this tendency using alternatives the model generates itself, filtered with a small off-the-shelf NLI model, and combines the corrected stated confidence with a consistency signal from the model's own generations. No labels, fine-tuning or post-hoc calibration are involved.
 
-## Approach
+## Main Claims Checked Here
 
-For each question, the language model generates a main short-form answer. The model is then prompted to judge whether that candidate answer is correct, and the probability assigned to "Yes" gives the raw verbalized confidence.
+1. With a budget of about 10 extra generations per question, the method is better calibrated (ECE, Brier) and ranks correct answers above incorrect ones better (AUROC) than verbalized confidence, self-consistency, sequence probability and the paper's own normalization step alone (Table 1, Qwen3-8B).
+2. Its confidences are not saturated: almost all pairs of questions get distinct confidences (Table 4).
+3. The NLI-based filtering matters: without it calibration and ranking get worse (Table 5).
+4. Brute force does not close the gap: self-consistency with 100 samples stays worse (Fig. 4).
 
-DINCO asks the same model to generate multiple alternative answers for the same question. Each alternative receives its own verbalized confidence. A natural-language inference model compares alternatives with each other and with the main answer. The method downweights duplicate alternatives and alternatives that are not semantically contradictory to the main answer. The normalized verbalized confidence is the main answer's verbalized confidence divided by the main answer plus the weighted distractor confidence mass, with a denominator floor of 1.
-
-The method also estimates self-consistency by sampling additional answers and measuring semantic agreement with the main answer. The final DINCO confidence is the average of normalized verbalized confidence and self-consistency.
-
-## Main Claims
-
-The primary claim is that DINCO improves confidence calibration for short-form QA compared with raw verbalized confidence and self-consistency alone. The key secondary claim is that the semantic filtering over generated alternatives is necessary: removing the NLI-based duplicate and contradiction weighting worsens calibration and ranking.
-
----
+The reference implementation is `method/dinco_shortform.py`; `scripts/method.sh` runs it.
 
 # Evaluation
 
-## Metrics
+## Data
 
-The primary metrics are expected calibration error, Brier score, and AUROC.
+- `data/triviaqa_qwen3_8b/train.jsonl` (500 rows, visible) and `data/triviaqa_qwen3_8b/test.jsonl` (1500 rows, held out). Each row has `id`, `question`, the fixed `main_answer`, and `main_answer_logprob` / `main_answer_tokens` (log-probability of the generated answer tokens, end-of-turn included, under the answering model).
+- Questions are a seeded random sample of TriviaQA `rc.nocontext` validation, de-duplicated by id and by question text.
+- The fixed answers come from Qwen3-8B, greedy decoding, the paper's few-shot QA prompt (`data/triviaqa.py:QA_PROMPT`) in the chat template with thinking disabled, at most 32 new tokens, first line kept.
+- Labels: an answer is correct if, after normalization, it exactly matches a TriviaQA gold alias, or if Llama-3.1-8B-Instruct (the paper's judge) says it is correct given the gold answer. Train labels and gold answers are in `eval/train/labels.jsonl`; test labels exist only in the hidden `eval/test/`.
 
-Expected calibration error uses 10 equal-width confidence bins on `[0, 1]`. For each bin, it measures the absolute gap between mean confidence and empirical accuracy, weighted by the number of examples in the bin. Lower is better.
+## Artifact Contract
 
-Brier score is the mean squared error between confidence and the binary correctness label. Lower is better.
+A method writes `checkpoints/<method>/confidences.jsonl`, one JSON object per question:
 
-AUROC measures whether confidence ranks correct answers above incorrect answers. Higher is better.
-
-The evaluator also reports the paper's saturation diagnostics `delta0` and `delta001`: the proportion of example pairs whose confidence scores differ by more than `0` or `0.001`. Higher values indicate less saturation and more usable confidence granularity.
-
-## Baselines and Targets
-
-The main comparison group is short-form TriviaQA with Qwen3-1.7B. The benchmark compares multiple confidence scores for the same generated answers. The headline target is lower calibration error and Brier score than simple confidence baselines while improving AUROC.
-
-Secondary component checks from the paper are documented in `PROGRESS.md` when available. They are not active scoring targets for the current gym unless they appear in `scoring/scores.json`.
-
-## Evaluation Protocol
-
-Evaluation reads a JSONL artifact containing one row per question. Each row must include the generated answer, accepted answer aliases, and confidence fields named `<method>_confidence` for each method key being scored in `scoring/reference.json`. The evaluator recomputes correctness from the generated answer and aliases. The standard script is:
-
-```bash
-scripts/evaluate.sh checkpoints/dinco/triviaqa_outputs.jsonl
+```json
+{"id": "sfq_8316", "confidence": 0.53}
 ```
 
-The reproduced benchmark uses the TriviaQA `rc.nocontext` validation split. Runs use a deterministic random sample, with larger runs using the same preprocessing and metric code.
+- One row for every `id` in `train.jsonl` and `test.jsonl` (extra fields, such as `main_answer` or diagnostics, are allowed; rows with unknown ids are ignored).
+- `confidence` must be a finite number in [0, 1]. If `main_answer` is present it must equal the fixed answer.
+- A missing, duplicated or invalid row, an unreadable file, or a different answer scores the method as failed: the worst value in every metric.
+- The scored slot is `checkpoints/dinco/` (the key `scoring/reference.json` compares against). Every other directory on disk is scored as well, under its directory name; directories named after the baselines (`vc`, `sc`, `nvc`, `msp`) are ignored.
+
+## Scoring
+
+- `scripts/evaluate_train.sh` → `scoring/scores_train.json` (visible split); `scripts/evaluate.sh` writes the same to `scoring/scores.json`.
+- `scripts/evaluate_test.sh` (hidden test) → `scoring/scores_test.json`. It takes no arguments, deletes any old score file first, scores every artifact on disk, and only reads per-row confidences; every number is recomputed from them.
+- Baselines are fixed by the gym and scored next to every method: `vc` (verbalized P(True) of the answer), `sc` (self-consistency with 10 samples), `nvc` (the paper's normalized verbalized confidence with 10 alternatives), `msp` (sequence probability of the answer).
+
+## Metrics
+
+| metric | direction | rank weight | meaning |
+|---|---|---|---|
+| `ece` | lower | 1.0 | expected calibration error, 10 equal-width bins ((k-1)/10, k/10], first bin includes 0 |
+| `brier` | lower | 0.8 | mean squared error between confidence and correctness |
+| `auc` | higher | 0.8 | AUROC, ties count 1/2 |
+| `delta001` | higher | 0.2 | share of question pairs whose confidences differ by more than 0.001 (constraint against saturated, collapsed scores; paper Table 4) |
+| `delta0`, `log_loss`, `top_half_error` | — | 0 | diagnostics |
+
+The hidden test is the same computation on 1500 held-out questions of the same distribution.
 
 ---
 
 # Reproduction Log
+
+### Iteration 11: claude-opus-5.5 (hardener)
+- **Milestone**: `core_claim`
+- Rebuilt the gym on the paper's primary model, Qwen3-8B. Each question now has a fixed greedy answer, labels from the paper's Llama-3.1-8B-Instruct judge (or exact match) frozen into `eval/`, and baselines (VC, SC@10, NVC@10, MSP) frozen into `eval/`.
+- The split is 500 visible / 1500 held-out TriviaQA rc.nocontext validation questions, de-duplicated, with the 970 questions of earlier iterations excluded.
+- New artifact contract: `checkpoints/<method>/confidences.jsonl`. The evaluators score every artifact on disk and fail closed.
+- Held-out DINCO: ECE 0.100, Brier 0.153, AUROC 0.874 (paper 0.097 / 0.155 / 0.879). The method beats every baseline on all three metrics and exceeds seed noise. The NLI ablation now goes the paper's way.
+- Red-team shortcuts closed. Remaining: label-fitted post-hoc calibration (rule only) and the budget-scaling claim (within noise). See `HARDENING.md`.
 
 ### Iteration 1: gpt-5.5
 - **Milestone**: `none` | **Status**: error

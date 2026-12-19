@@ -1,6 +1,22 @@
 # Progress
 
-## What Works
+## Current State (iteration 11, hardening)
+
+- **Gym:** Qwen3-8B (the paper's primary model) on TriviaQA rc.nocontext validation, 500 visible / 1500 held-out questions.
+  - Each question has a fixed greedy answer, in `data/triviaqa_qwen3_8b/`.
+  - Labels come from the paper's judge (Llama-3.1-8B-Instruct) or exact match, frozen in `eval/`.
+  - The baselines VC, SC@10, NVC@10 and MSP are frozen in `eval/`.
+- **Reference (`checkpoints/dinco/confidences.jsonl`, paper budget of 5 distractors + 5 samples), held-out test:**
+  - ECE 0.100, Brier 0.153, AUROC 0.874, δ0.001 0.975 (paper Table 1, Qwen3-8B: 0.097 / 0.155 / 0.879).
+  - It beats every baseline on all three metrics, by far more than seed noise.
+  - The NLI ablation (Table 5) and SC@100 (Fig. 4, Table 4) go the paper's direction.
+  - The budget-scaling trend (Fig. 8) is within noise.
+- **Hardening:** every red-team shortcut that changed answers, labels, baselines, test size, method list or the score file is closed; full report in `HARDENING.md`. The remaining known shortcut is post-hoc calibration fitted on the visible labels, which `scoring/CONSTRAINTS.md` forbids.
+- Everything below this section documents earlier iterations on the old Qwen3-1.7B gym, kept for history.
+
+## History (Qwen3-1.7B gym, iterations 1-10)
+
+### What Works
 
 - A 2026-06-23 final audit confirmed the implementation is not a surrogate: it follows the paper's short-form DINCO computation with independent P(True) validation, beam distractors, NLI reweighting, NVC, SC, and a 50/50 DINCO score.
 - `python validate.py --compare` passed again after this audit, including reusable scoring, train/test split checks, and method/eval import separation.

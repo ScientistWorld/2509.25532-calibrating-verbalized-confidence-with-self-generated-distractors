@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Single hardening job. Rebuilds the gym on Qwen3-8B (paper's primary model): TriviaQA split (500 train / 1500 test), fixed greedy main answers, Llama-3.1-8B judge labels frozen into eval/, reference DINCO (5+5) run alone, budget-20 run (source of the frozen SC@10/NVC@10 baselines and the better variant), reference scores. Then seed/budget-4/SC@100 variants on test, every shortcut case through the real scoring scripts, and the rank-proxy + paired-bootstrap summary. Resumable via stage markers in redteam/hardening/_work/."
+notes: "Hardening done (see HARDENING.md). Gym rebuilt on Qwen3-8B, the paper's primary model, with fixed greedy answers, paper-judge labels and baselines (VC, SC@10, NVC@10, MSP) frozen in eval/, and fail-closed evaluators that score every artifact on disk. Held-out DINCO: ECE 0.100, Brier 0.153, AUC 0.874 (paper 0.097/0.155/0.879); it beats the best baseline by +1.72 rank [1.00, 2.44] against seed noise of +-0.25. Better variant (MSP in place of SC): +0.71 [0.44, 0.88]. Weaker variants, the no-NLI ablation, SC@100, baselines and hand-written rules all rank below. Every red-team shortcut fails or is ignored. Left as a rule only: post-hoc calibration fitted on visible labels (power gamma=1.49: +0.78). Not reproduced beyond noise: the budget-scaling trend (Fig. 8). validate.py and --post-design pass."
